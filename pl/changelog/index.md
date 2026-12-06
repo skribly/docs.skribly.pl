@@ -1,0 +1,303 @@
+# Lista zmian
+
+> Co się zmieniło w Skribly Agent, Skribly Tracker, agent-skills i w tej dokumentacji, prostymi słowami, od najnowszych.
+
+Co się zmieniło w każdym narzędziu, przepisane prostymi słowami z notatek do wydań. Wydania bez widocznej zmiany pomijamy. Wydanie jest publikowane po wypchnięciu tagu wersji, z notatkami pogrupowanymi na podstawie commitów.
+
+## Grudzień 2026
+
+### Dokumentacja, 6 grudnia: ustawienia, CLI, rozwiązywanie problemów i FAQ Agenta
+
+- [Ustawienia](/pl/agent/settings/) mają sekcję dla każdej grupy, teraz także Prywatność i sieć, Język i tłumaczenie, Import i eksport, opcje budowy w Rozszerzeniach i dostawcę OpenCode w strażniku poleceń.
+- [Polecenie skribly](/pl/agent/cli/) wyjaśnia tryb bez interfejsu, składnię flag, `SKRIBLY_TERMINAL` i `skribly` w każdym panelu.
+- [Rozwiązywanie problemów](/pl/agent/troubleshooting/) wyjaśnia ostrzeżenia przy pierwszym starcie (kwarantanna i Mark of the Web), komunikaty instalatorów jednym poleceniem, zatrzymaną budowę wtyczki, wtyczkę wyłączoną po aktualizacji, gdzie są folder danych i logi oraz jak zresetować aplikację.
+- [FAQ](/pl/agent/faq/) odpowiada o telemetrii, pracy bez internetu, miejscu kluczy, agent-skills, licencji i o tym, kto tworzy Skribly.
+- Opis serwisu, [FAQ](/pl/faq/), [Pierwsze kroki](/pl/getting-started/), [Architektura](/pl/overview/architecture/) i strony agent-skills mówią o piętnastu agentach, tylu, ilu obsługuje agent-skills 0.4.0, a [Instalacja](/pl/skills/install/) wymienia każdy `--target`.
+
+### Dokumentacja, 5 grudnia: agent-skills 0.4.0
+
+- Nowa strona [agent-skills 0.4](/pl/releases/agent-skills-0-4/), pierwsze publiczne wydanie, w sekcji Projekt.
+- Strony agent-skills opisują wydane 0.4.0: zniknęły uwagi „w przygotowaniu”, każda strona skilla podaje 0.4.0, [Obsługiwani agenci](/pl/skills/agents/) wymieniają wszystkich 15 agentów, [Instalacja](/pl/skills/install/) pokazuje instalację bez klonowania i wtyczki, a [Aktualizacje](/pl/skills/updates/) opisują `agent-skills update`.
+- [Wszystkie reguły](/pl/skills/all-rules/) wymieniają 122 reguły w 35 technologiach, z Astro, Hono, Drizzle ORM, pg-boss, Electronem i PostgreSQL.
+- [Zgodność](/pl/reference/compatibility/) pokazuje pociąg wydań 0.4.
+
+### Skribly Agent 1.2.0, 5 grudnia
+
+- Zbuduj rozszerzenie, opisując je: w Rozbuduj agenta **Opisz nowe rozszerzenie**, wybierz Claude Code albo Codex, sprawdź limit czasu i budżet, a Twój agent zbuduje wtyczkę w jej folderze pod strażnikiem aplikacji. Zobacz [Agent 1.2](/pl/releases/agent-1-2/).
+- Strażnik trzyma edycje agenta w folderze wtyczki, a agent pyta Cię, zanim uruchomi własny kod wtyczki albo instalację, panel obok terminala pokazuje pozostały czas, koszt sesji i zapisane kroki, a aplikacja zatrzymuje agenta po limicie czasu albo budżetu. Zobacz [Zbuduj z życzenia](/pl/agent/extend/#zbuduj-z-życzenia).
+- Każdy skończony krok jest zapisywany w historii wtyczki, a na końcu otwiera się strona przeglądu; nic nie zostaje włączone samo. **Zmień to rozszerzenie** przechodzi tę samą drogę z kolejnym życzeniem.
+- Wtyczki przetrwają aktualizacje aplikacji: wtyczka zbudowana dla innej wersji API wtyczek jest wyłączana z podanym powodem, a Twój agent może ją zaktualizować, wbudowany element wygrywa z elementem wtyczki o tym samym identyfikatorze, a uprawnienia, historia i włączone wtyczki zostają. Zobacz [Po aktualizacji aplikacji](/pl/agent/extend/#po-aktualizacji-aplikacji).
+- Instalacja jednym poleceniem, przez Homebrew albo przez Scoop, bez ostrzeżenia przy pierwszym uruchomieniu. Zobacz [Instalacja](/pl/agent/install/#jedno-polecenie).
+
+### Skribly Agent 1.1.0, 5 grudnia
+
+- Skribly Agent jest publiczny: kod jest na [github.com/skribly/agent](https://github.com/skribly/agent) na licencji MIT, instalatory są w jego GitHub Releases, a aplikacja aktualizuje się stamtąd bez tokenu. Zobacz [Skribly Agent 1.1](/pl/releases/agent-1-1/).
+- Wtyczki z własnym kodem, każda przeglądana przed uruchomieniem, z uprawnieniami zaznaczanymi pojedynczo, historią z przywracaniem i piaskownicą. Zobacz [Rozbuduj agenta](/pl/agent/extend/).
+- Podpowiedzi promptów podczas pisania, skille otwartego projektu z przełącznikiem na projekt i jedna lista „Czeka na Ciebie” dla agentów i zadań. Zobacz [Skrzynka uwagi](/pl/agent/inbox/).
+- Ustawienia wszystkiego, co było zapisane w kodzie, oraz **Wydania testowe (beta)** w Ustawienia → Aktualizacje, domyślnie wyłączone. Zobacz [Aktualizacje](/pl/agent/updates/).
+- Jeśli masz 1.0.x, zainstaluj 1.1.0 raz ręcznie; kolejne wersje przyjdą same.
+
+### agent-skills 0.4.0, 5 grudnia
+
+- agent-skills jest publiczne: zainstaluj je przez `npx github:skribly/agent-skills install --target all`, bez klonowania, konta i pakietu npm, albo jako wtyczkę Claude Code, Codexa lub Gemini CLI. Zobacz [agent-skills 0.4](/pl/releases/agent-skills-0-4/).
+- `agent-skills update` przenosi klon na najnowszy tag wydania i odświeża każdą instalację. Zobacz [Aktualizacje](/pl/skills/updates/).
+- Osiemnaście nowych skilli, razem 57, wśród nich `plan`, `spec`, `verify`, `merge`, `framework-guide` i `upgrade`. Zobacz [Wszystkie skille](/pl/skills/skill/).
+- 15 agentów zamiast 7: dochodzą Antigravity CLI, Kiro, Junie, Augment, Cline, Continue, Trae i Zed. Zobacz [Obsługiwani agenci](/pl/skills/agents/).
+- `agent-skills init` przygotowuje projekt ze skillami pasującymi do jego stosu, a słownik reguł wypisuje typowe błędy każdej technologii ze źródłami. Zobacz [Dopasuj skille do projektu](/pl/skills/train/) i [Słownik reguł](/pl/skills/rules/).
+- Strażnik usuwania i strażnik testów pytają Cię, zanim agent usunie pliki albo osłabi test, a każdy skill z innego źródła jest skanowany przed instalacją. Zobacz [Narzędzia dla agentów](/pl/skills/tooling/).
+- `doctor` wyjaśnia każdy problem prostymi słowami razem z poprawką, a wiersz poleceń mówi po polsku z `--lang pl`.
+
+### Dokumentacja, 4 grudnia: wtyczki i reszta przewodnika po Agencie
+
+- Nowa strona [Rozbuduj agenta](/pl/agent/extend/): wtyczki z własnym kodem, strona przeglądu, uprawnienia zaznaczane po kolei, historia z przywracaniem, testy wtyczki i limity piaskownicy. Prowadzą do niej [Rozszerzenia](/pl/agent/extensions/), [Dane i sieć](/pl/agent/data-and-network/) oraz [Wszystkie funkcje w skrócie](/pl/agent/features/).
+- [Ustawienia](/pl/agent/settings/) wypisują dwadzieścia jeden sekcji, z nową **Rozszerzenia**. [Polecenie skribly](/pl/agent/cli/) zyskuje `--version` i `--base` dla `pane create`.
+- [Rozwiązywanie problemów](/pl/agent/troubleshooting/) i [Najczęstsze pytania](/pl/agent/faq/) opisują wtyczki, zmianę przez MCP, która czeka na Ciebie, i pytania, które otwierają się dopiero, gdy wrócisz do aplikacji, bo ta nigdy nie zabiera fokusu, żeby zapytać. [Serwer MCP Skribly](/pl/agent/skribly-mcp/) mówi to samo.
+- Strony przewodników po Core, Skribly Tracker, UI i agent-skills, które kończyły się bez nich, mają teraz na końcu linki **Czytaj dalej**, jak pozostałe.
+
+### Dokumentacja, 3 grudnia: strony Agenta idą za aplikacją
+
+- Każda strona Skribly Agent została sprawdzona z aplikacją. Widoki otwiera się teraz z czterech sekcji paska bocznego (Start, Treść, Wgląd, Ustawienia) zamiast z dawnego paska aktywności.
+- [Ustawienia](/pl/agent/settings/) wypisują wszystkie dwadzieścia sekcji, z nowymi **Układ i skróty**, **Język i tłumaczenie**, **Eksperymentalne** i **O aplikacji i autorzy**, oraz nowe opcje Wyglądu, Agentów, Projektów, Sesji, powiadomień, strażnika poleceń i Aktualizacji.
+- [Języki](/pl/agent/languages/) opisują dwanaście wbudowanych języków i **Przetłumacz Agenta**. [Agenci i sesje](/pl/agent/sessions/) zyskują tryby uprawnień, kolejkę czatu, cele, rozwidlenia, cofanie i nowy pasek sesji.
+- Nowe sekcje: karta regresji wizualnej w [Audytach](/pl/agent/audits/#regresja-wizualna), strona przeglądu w [Uwagach przeglądu](/pl/agent/review/), panel pull requestów w [Zmianach i commitach](/pl/agent/changes/), etapy i szkice zadań w [Zadaniach](/pl/agent/tasks/), wznawianie, pytania i harmonogram w [Potokach](/pl/agent/pipelines/) oraz skille w tym projekcie w [Skillach](/pl/agent/skills/). [Polecenie skribly](/pl/agent/cli/) i [serwer MCP](/pl/agent/skribly-mcp/) zyskują `visual check`, `skribly_machine_load`, zdarzenia i zasoby.
+
+## Listopad 2026
+
+### Dokumentacja, 20 listopada: czytelniejsze strony skilli i siedmiu agentów
+
+- Strony skilli podają osobnym zdaniem, do czego skill nie służy, więc przypadki takie jak „a Playwright spec” nie trafiają już na listę próśb, które go wywołują. Nowe skille `framework-guide` i `upgrade` mają swoje strony, oznaczone jako część następnego wydania.
+- [Wszystkie reguły](/pl/skills/all-rules/) pokazuje identyfikator każdej reguły jako tekst; źródło każdej reguły zachowuje link.
+- Strona główna, FAQ i strona instalacji mówią o siedmiu agentach, tylu, ilu obsługuje wydany agent-skills 0.3.0.
+
+### Dokumentacja, 20 listopada: każda reguła na jednej stronie
+
+- [Wszystkie reguły](/pl/skills/all-rules/) wymienia 98 reguł słownika reguł agent-skills według technologii, z wagą, wersjami, informacją, czy jest sprawdzenie wierszy, i publicznym źródłem każdej. Strona powstaje z plików reguł, więc mówi to samo co one.
+
+### Dokumentacja, 20 listopada: nowe skille przepływu pracy w katalogu
+
+- [Katalog skilli](/pl/skills/catalog/) wymienia jedenaście skilli przepływu pracy, które wejdą do następnego wydania, od `plan` i `verify` po `writing` i `tracker-write`, każdy z linkiem do własnej strony.
+- Strony skilli i tabela [kosztu w tokenach](/pl/skills/token-cost/) odpowiadają najnowszemu brzmieniu skilli.
+
+### Dokumentacja, 20 listopada: słownik reguł i kolejne polecenia agent-skills
+
+- Nowa strona [Słownik reguł](/pl/skills/rules/) opisuje `agent-skills rules` i `rules --check`: reguły każdej technologii z wagą i publicznym źródłem oraz sprawdzenia wierszy, które zgłaszają `plik:wiersz`, regułę i jej źródło.
+- [Narzędzia dla agentów](/pl/skills/tooling/) opisują `init --mcp` (oficjalny serwer MCP każdego frameworka), nocny raport, preset Dependabota i skill `/upgrade` dla nowych wersji głównych. Wszystkie wejdą do następnego wydania.
+- Strona główna i katalog skilli zostają przy wydanych 39 skillach i siedmiu agentach, faktach agent-skills 0.3.0.
+
+### Dokumentacja, 19 listopada: strona zgodności
+
+- Nowa strona [Zgodność](/pl/reference/compatibility/): każdy pociąg wydań, od najnowszego, z wersjami `@skribly/core`, `@skribly/ui` i agent-skills, najstarszymi Skribly Agent i Skribly Tracker, które z nim działają, wersjami Node.js, Astro, React i Next.js, na których go przetestowano, oraz linkiem do opisu pociągu.
+
+### Dokumentacja, 19 listopada: każdy skill na osobnej stronie
+
+- Każdy z 55 skilli agent-skills ma własną stronę w [Wszystkie skille](/pl/skills/skill/): co robi, kiedy go używać, jak go wywołać w każdym agencie, jego skrypty, stosy, do których pasuje, i koszt w tokenach. Strony powstają z pliku `SKILL.md` każdego skilla, więc mówią to samo co on; 16 skilli, które nie są jeszcze wydane, jest oznaczonych jako „następne”.
+- Nowe strony opisują wersję w przygotowaniu: [Jak to działa](/pl/skills/how-it-works/) (potok, bramki, profil projektu i lekcje z zakresem), [Dopasuj skille do projektu](/pl/skills/train/), [Aktualizacje](/pl/skills/updates/), [Narzędzia dla agentów](/pl/skills/tooling/) i [Koszt w tokenach](/pl/skills/token-cost/). Wydaną wersją wciąż jest agent-skills 0.3.0 z 39 skillami.
+
+### Dokumentacja, 17 listopada: Core 0.3.0 i aktualizacja kitu
+
+- Strony Core (przegląd, zdarzenia i architektura) podają aktualną wersję, 0.3.0.
+- Każdy link „Skribly Agent” we wspólnych menu i stopkach prowadzi teraz na [agent.skribly.pl](https://agent.skribly.pl/), własną stronę Agenta.
+- Małe etykiety (rozmiar `text-label` kitu) mają 12 px zamiast 11 px, więc lepiej się je czyta.
+
+### Dokumentacja, 15 listopada: przewodnik użytkownika Skribly Agent
+
+- Sekcja Skribly Agent jest teraz pełnym przewodnikiem użytkownika w ośmiu grupach: pierwsze kroki, agenci i przestrzenie robocze, kod i zmiany, plan i zadania, jakość i zużycie, skille i integracje, ustawienia i wygląd oraz opisy pomocnicze. Każda strona ma angielski odpowiednik i, gdzie istnieje ekran, zrzut z tekstem alternatywnym.
+- Nowe strony obejmują instalację i pierwsze uruchomienie, przestrzenie robocze, sesje i terminale, edytor, zmiany, notatki z przeglądu, historię i worktree, zadania, plan, potoki, audyty, zużycie tokenów, zasoby, skille, rozszerzenia, wtyczki, serwery MCP, przeglądarkę, Docker, dokumenty, import i eksport, motywy, dostępność, języki, skróty klawiszowe, dane i sieć, aktualizacje, każdą sekcję Ustawień z wartościami domyślnymi, [polecenie skribly](/pl/agent/cli/), [serwer MCP agenta](/pl/agent/skribly-mcp/), [rozwiązywanie problemów](/pl/agent/troubleshooting/) i [FAQ](/pl/agent/faq/).
+
+### Dokumentacja, 14 listopada: strony przeniesione ze skribly.pl
+
+- Przenosiny są zakończone: przewodniki po Skribly Agent, Skribly Tracker i agent-skills są teraz tylko w tej dokumentacji. Strona [Instalacja](/pl/skills/install/) agent-skills dostała kroki połączenia trackera, a [przegląd](/pl/skills/) odsyła do zmierzonych oszczędności tokenów.
+
+- Cztery nowe strony w sekcji Skribly Agent: [Polecenie skribly](/pl/agent/cli/), [Reguły audytów](/pl/agent/audit-rules/), [Oszczędzanie tokenów](/pl/agent/token-saving/) oraz [Dane i sieć](/pl/agent/data-and-network/).
+- [Skróty klawiszowe](/pl/agent/shortcuts/) wymieniają teraz podgląd agentów, przejście do następnego czekającego agenta, przejście do linii, zamknięcie karty i dolny terminal. [Skribly Tracker](/pl/tracker/) i [przewodnik po REST API](/pl/tracker/rest-api/) dostały kroki łączenia pozostałych narzędzi i krótką sekcję o uwierzytelnianiu.
+
+### agent-skills 0.3.0, 14 listopada
+
+- Każdy skill trzyma się wspólnego formatu [Agent Skills](https://agentskills.io/specification), z licencją i wymaganiami, a oficjalny walidator sprawdza każdy z nich.
+- Każdy agent widzi każdy skill raz; Windsurf instaluje się jako Devin Desktop.
+- Skille nie uruchamiają programów z folderu projektu, więc są bezpieczniejsze na Windowsie.
+- Wydania powstają tylko z tagów wersji, w tym samym pociągu wydań co Core.
+
+### Dokumentacja, 11 listopada: wyszukiwarka na stronie głównej
+
+- Na stronie głównej jest teraz pole wyszukiwania, które podpowiada strony w trakcie pisania, narzędzia jako zakładki, polecenie szybkiego startu z przyciskiem Kopiuj i najnowsze wpisy tej listy.
+- Bez JavaScriptu formularz wyszukiwania otwiera stronę Wszystkie strony (`/pl/all-pages/`), czyli każdą stronę dokumentacji ułożoną jak w menu bocznym. Zapytanie zostaje na tej stronie.
+- Strona Autorzy ma nagłówek nad kartami autorów.
+
+### Dokumentacja, 11 listopada: jeden układ strony
+
+- Każda strona zaczyna się teraz tak samo jak na skribly.pl i ui.skribly.pl: ścieżka nawigacji, potem tytuł strony z jednozdaniowym podsumowaniem pod nim, potem treść.
+
+### Dokumentacja, 11 listopada: licencje i przełącznik języka
+
+- Stopka każdej strony prowadzi teraz do strony Licencje, z listą pakietów i czcionek używanych przez serwis wraz z ich licencjami: `/licenses/` po angielsku i `/pl/licencje/` po polsku.
+- Przełącznik języka jest teraz w nagłówku każdej strony, która istnieje w obu językach, a na wąskich ekranach także na liście stron. Zaznacza bieżący język i prowadzi do tej samej strony w drugim.
+- Krótkie nagrania na polskich stronach pokazują teraz polski interfejs i mają polskie napisy.
+
+### Dokumentacja, 11 listopada: aktualne liczby
+
+- Strony przeglądowe, strony o skillach, strona instalacji i FAQ zgadzają się teraz z wydanymi wersjami: 35 skilli, ośmiu agentów, agent-skills 0.2.14. Katalog opisuje sześć nowych skilli, a strona Obsługiwani agenci opisuje Devina i pliki generowane przez `agent-skills agent-files`.
+- Data wydania Skribly Agent 1.0.37 na jego stronie przeglądowej to teraz 6 listopada.
+- Ta lista zyskała wydania Skribly Agent od 1.0.33 do 1.0.37 oraz agent-skills 0.2.11, których w niej brakowało.
+
+### Dokumentacja, 11 listopada: wersja polska
+
+- Każda strona dokumentacji jest teraz dostępna także po polsku pod adresem `/pl/`. Język wybierasz w nagłówku; nagłówek, stopka, wyszukiwanie i panel dostępności podążają za nim, a każda strona wskazuje swój odpowiednik wyszukiwarkom.
+
+### agent-skills 0.2.13 i 0.2.14, 11 listopada
+
+- Sześć nowych skilli, razem 35: `adr`, `plan-step`, `run-step`, `release`, `docs-sync` i `design-review`. Zobacz [Katalog skilli](/pl/skills/catalog/).
+- Nowe polecenie `agent-skills agent-files`: generuje z `AGENTS.md` repozytorium pliki `CLAUDE.md`, `GEMINI.md`, regułę Cursora, instrukcje Copilota, foldery skilli projektu i `.mcp.json` tylko do odczytu, nigdy nie zastępuje pliku, którego nie zapisało, chyba że wymusisz, a `--check` kończy się błędem, gdy czegoś brakuje lub jest nieaktualne. `agent-skills doctor` pokazuje teraz, czy każdy agent jest skonfigurowany dla repozytorium. Zobacz [Pliki instrukcji projektu](/pl/skills/agents/#pliki-instrukcji-projektu).
+- Nowy cel `devin`: Devin jest ósmym obsługiwanym agentem. Czyta wspólny folder `.agents/skills` i `AGENTS.md`. Zobacz [Obsługiwani agenci](/pl/skills/agents/).
+- Ukończone zadania znikają z TODO: `run-step` ma sprawdzenie `tidy`, a `docs-sync` sprawdza tę samą regułę.
+- `agent-files` zapisuje, tworzy kopie zapasowe i usuwa tylko wewnątrz repozytorium i obsługuje tylko dowiązania symboliczne, które prowadzą do wnętrza repozytorium.
+
+### Dokumentacja, 8 listopada: jeden wygląd z pozostałymi witrynami
+
+- Witryna korzysta teraz z site kitu `@skribly/ui`: ten sam nagłówek z przełącznikiem produktów Skribly, przełącznik motywu, panel dostępności, wyszukiwanie, stopka, ścieżka nawigacji (breadcrumbs) i strona 404 co na pozostałych witrynach Skribly.
+- Motyw i ustawienia dostępności obowiązują na każdej witrynie Skribly. **Auto** nazywa się teraz **Jak w systemie**.
+- Wyszukiwanie otwiera się skrótem <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>⌘</kbd>+<kbd>K</kbd> lub <kbd>/</kbd> w tym samym oknie co na pozostałych witrynach.
+- Strony zmieniają się przez view transition, a strona główna wymienia narzędzia z ich logo. Wszystkie animacje zatrzymują się przy ograniczeniu ruchu.
+- Strona [UI](/pl/ui/) prowadzi do galerii komponentów na żywo, [ui.skribly.pl](https://ui.skribly.pl).
+
+### Dokumentacja, 8 listopada
+
+- docs.skribly.pl rusza z przewodnikami dla każdego narzędzia, dokumentacją REST API wygenerowaną z opisu OpenAPI, wyszukiwaniem, `llms.txt` oraz motywami jasnym, ciemnym i wysokiego kontrastu.
+
+### agent-skills 0.2.11, 8 listopada
+
+- Skill `project` zachowuje odwołanie `$schema`, które ustawisz ręcznie w `.skribly/project.json`.
+
+### agent-skills 0.2.10, 8 listopada
+
+- Nowy skill `project` i `agent-skills project`: stos, polecenia i konwencje commitów są wykrywane do `.skribly/project.json`, a wartości ustawione ręcznie nigdy nie są nadpisywane. Instalacje w zakresie projektu też je wykrywają.
+- Nowy skill `learn`: potwierdzone lekcje o projekcie trafiają do `.skribly/lessons.md` po Twoim „ok”, razem 29 skilli.
+- Każdy skill najpierw czyta profil projektu i lekcje.
+- `agent-skills tasks event` wypisuje zdarzenie `skills.task.completed` zadania. Zobacz [Katalog skilli](/pl/skills/catalog/).
+
+### Skribly Agent 1.0.37, 6 listopada
+
+Wersje od 1.0.33 do 1.0.37 wyszły tego samego wieczoru.
+
+- Podgląd na żywo wszystkich agentów, zerknięcie do sesji i przejście do agentów, którzy czekają na Ciebie.
+- Czaty wracają po ponownym uruchomieniu.
+- Panel po prawej z narzędziami sesji oraz klonowanie projektu z linku. Zobacz [Panel agenta](/pl/agent/terminals/#panel-agenta).
+- Ikony zasobnika są teraz dołączane do instalatorów.
+
+### Skribly Agent 1.0.32, 6 listopada
+
+- Nowa sekcja **Dostępność** w Ustawieniach: rozmiar tekstu interfejsu, wysoki kontrast, ograniczenie ruchu, podkreślanie linków, wyraźny wskaźnik fokusu i reset. Zobacz [Dostępność w Skribly Agent](/pl/agent/accessibility/).
+
+### Skribly Tracker 0.1.20, 6 listopada
+
+- Każda strona dostaje panel dostępności (rozmiar tekstu, kontrast, czcionki i ruch).
+
+### Skribly Agent 1.0.30, 5 listopada
+
+- Aplikacja dostaje nazwę Skribly Agent. Istniejące instalacje zachowują ustawienia, tokeny, sesje i logowania.
+- Cały tekst interfejsu jest zaktualizowany po polsku i angielsku.
+
+### Skribly Tracker 0.1.16, 5 listopada
+
+- Interfejs i logo przyjmują nazwę Skribly.
+- Webhooki wysyłają nagłówki `X-Skribly` obok starszych, więc dotychczasowe odbiorniki nadal działają.
+
+### agent-skills 0.2.5, 4 listopada
+
+- Identyfikator trackera to teraz `skribly`, ze zmiennymi `SKRIBLY_TRACKER_URL` i `SKRIBLY_TRACKER_TOKEN`. Starsze nazwy i poświadczenia nadal działają.
+
+## Październik 2026
+
+### Skribly Agent 1.0.27, 29 października
+
+- Skribly Tracker staje się domyślnym trackerem.
+
+### Skribly Agent 1.0.26, 29 października
+
+- Nowe ikony w zasobniku i w oknie, z własnym kolorem akcentu aplikacji.
+
+### Skribly Agent 1.0.23, 29 października
+
+- Interfejs można przetłumaczyć na dowolny język online i dalej działa offline.
+- Zaloguj się do GitHub, GitLab, Bitbucket, Gitea lub Azure DevOps, aby zobaczyć prawdziwą aktywność commitów.
+- Można zmieniać rozmiar węzłów potoków i je rozwijać.
+- Instalacje pokazują pasek postępu, upływający czas i ostatnią linię wyjścia.
+
+### Skribly Agent 1.0.19, 29 października
+
+- Monitorowanie Dockera, instalacje jednym kliknięciem, integracje z Cursorem i z pull requestami GitHub oraz wprowadzenie dla nowych użytkowników (onboarding).
+- Można zmieniać rozmiar bocznego panelu Kod.
+
+### Skribly Agent 1.0.15, 29 października
+
+- Niepodpisane instalatory macOS aktualizują się na miejscu.
+
+### Skribly Agent 1.0.7, 29 października
+
+- Spakowana aplikacja uruchamia się poprawnie.
+- Menu Claude Code przy pierwszym uruchomieniu są wykrywane jako czekanie na decyzję.
+
+### Skribly Agent 1.0.4, 29 października
+
+- Pierwsze wydanie: pulpit, agenci, zadania, kod i git, potoki, skille i audyty.
+- Obszary robocze, karty i podzielone panele, ze stanami agentów odczytywanymi z ekranu.
+- Przywracanie sesji, API sterowania i wiersz poleceń z MCP.
+- Zadania z trackera obsługiwane z aplikacji: komentarze, status, przypisanie, tworzenie, rejestrowanie czasu i wyszukiwanie.
+- Przeglądarka z osobnym profilem dla każdego agenta, wtyczki Claude i serwery MCP.
+- Własni agenci, maszyny SSH, worktree, ustawienia wyglądu i pomoc.
+
+### Skribly Tracker 0.1.9, 29 października
+
+- REST API v1 ma dokumentację z przykładami curl i opis OpenAPI 3.1.
+
+### Skribly Tracker 0.1.8, 29 października
+
+- Tracker dostaje logo rodziny i błękitny akcent.
+
+### Skribly Tracker 0.1.7, 29 października
+
+- Testy obejmują API, uprawnienia i ścieżki w przeglądarce.
+
+### Skribly Tracker 0.1.5, 29 października
+
+- Tracker działa w Dockerze.
+
+### Skribly Tracker 0.1.3, 29 października
+
+- Interfejs w przeglądarce: pulpit, tablica Kanban, lista i strony zgłoszeń.
+- Demonstracyjna przestrzeń, z poleceniami do tokenów i danych przykładowych.
+
+### Skribly Tracker 0.1.2, 29 października
+
+- Pierwsza wersja.
+
+### agent-skills 0.2.2, 29 października
+
+- Skill `task` potrafi czytać Skribly Tracker.
+
+### agent-skills 0.2.0, 29 października
+
+- 13 nowych skilli, razem 27: wydajność, backend, API, testy end-to-end i obciążeniowe, migracje, Docker, CI, aktualizacje, refaktoryzacja, tłumaczenia i notatki do wydań.
+- Nowe skrypty skracają wyniki narzędzi dla modelu: Lighthouse, pokrycie zmienionych wierszy, mapy OpenAPI, raporty Playwright, podsumowania testów obciążeniowych, lintery migracji i Dockerfile i inne.
+- Nowe przewodniki: pierwsze kroki, skille, trackery, oszczędzanie tokenów i hook commitów.
+
+### agent-skills 0.1.0, 29 października
+
+- Pierwsze wydanie: 14 skilli i instalator w wierszu poleceń dla siedmiu agentów.
+- Obsługa trackerów Redmine, Jira, GitHub, GitLab i Linear, domyślnie tylko do odczytu.
+- Hook `commit-msg`, który usuwa stopki AI ze współautorami (co-author).
+
+## Wspólne pakiety
+
+### `@skribly/core` 0.2.0
+
+- Tożsamość i zakresy, envelope zdarzeń CloudEvents i katalog, manifesty aplikacji i rejestr, powiadomienia, dziennik audytu, profil projektu z jego JSON Schema, podpisane zdarzenia i helpery Hono. Zobacz [Core](/pl/core/) i [Zdarzenia](/pl/core/events/).
+
+### `@skribly/core` 0.1.0
+
+- Pierwsza wersja: kontrakty i klient API Trackera, podpisywanie webhooków, błędy problem+json, konfiguracja środowiska, logi, tłumaczenia, tokeny projektowe i presety. Zobacz [Core](/pl/core/).
+
+### `@skribly/ui`, pierwsza wersja
+
+- Tokeny projektowe w trzech motywach, zwykłe klasy CSS oraz komponenty `Logo`, `Button`, `IconButton`, `TextField`, `Card`, `Badge` i `Alert`. Zobacz [UI](/pl/ui/).
+- Od tego czasu, na głównej gałęzi: grupy komponentów dla motywu, akcji, formularzy, informacji zwrotnej, nakładek, nawigacji, powierzchni, danych, szkieletu aplikacji, wyszukiwania, treści, rozmowy, onboardingu, wykresów, mediów, trackera, kodu i stron uwierzytelniania.
