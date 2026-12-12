@@ -1,0 +1,24 @@
+# Skribly
+
+> Skribly is a private, non-commercial project of five co-authors, now open source. Its tools: Skribly Agent (a desktop app for AI coding agents), agent-skills (portable skills for fifteen coding agents), Skribly Tracker (an issue tracker with a REST API for agents) and the shared Core and UI packages.
+
+## Documentation Sets
+
+- [Abridged documentation](https://docs.skribly.pl/llms-small.txt): a compact version of the documentation for Skribly, with non-essential content removed
+- [Complete documentation](https://docs.skribly.pl/llms-full.txt): the full documentation for Skribly
+- [Agent guides](https://docs.skribly.pl/_llms-txt/agent-guides.txt): Skribly Agent, the desktop app for AI coding agents: getting started, agents and workspaces, code and changes, plans and tasks, audits and usage
+- [Agent reference](https://docs.skribly.pl/_llms-txt/agent-reference.txt): Skribly Agent: skills and integrations (MCP, plugins, extending it, browser, Docker), settings and look, and the reference (shortcuts, CLI, data and network, updates, troubleshooting, FAQ)
+- [Skills](https://docs.skribly.pl/_llms-txt/skills.txt): agent-skills, portable skills for fifteen coding agents
+- [Tracker](https://docs.skribly.pl/_llms-txt/tracker.txt): Skribly Tracker, the issue tracker with a REST API for agents
+- [Core](https://docs.skribly.pl/_llms-txt/core.txt): the shared Core package: contracts, events, connecting, local models and the MCP gateway with skribly-mcp login
+- [UI](https://docs.skribly.pl/_llms-txt/ui.txt): the shared UI package and the site kit
+- [Extend the Agent](https://docs.skribly.pl/_llms-txt/extend-the-agent.txt): plugins of Skribly Agent built from a wish, their review and profiles, with three worked examples, and the fork path for deeper changes
+
+## Notes
+
+- The complete documentation includes all content from the official documentation
+- The content is automatically generated from the same source as the official documentation
+
+## Optional
+
+- [Skribly Agent self-knowledge pack](https://github.com/skribly/agent/blob/main/resources/cli/knowledge/llms.txt): how the Agent works and is extended (code map, extension points, rules, worked examples), generated from its repository, shipped in the app and served by skribly mcp under skribly://knowledge/

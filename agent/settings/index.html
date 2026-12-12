@@ -1,0 +1,953 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-has-toc data-has-sidebar class="sk-frame--fluid astro-g5ptsecz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'self' https://newsletter.skribly.pl; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; style-src-attr 'unsafe-inline'"><title>Settings – Skribly Agent | Skribly Docs</title><meta name="description" content="Every section of Settings in Skribly Agent, option by option with its default, from appearance and trackers to sessions, cost, the command guard, Docker."><link rel="canonical" href="https://docs.skribly.pl/agent/settings/"><link rel="alternate" hreflang="en" href="https://docs.skribly.pl/agent/settings/"><link rel="alternate" hreflang="pl" href="https://docs.skribly.pl/pl/agent/settings/"><link rel="alternate" hreflang="x-default" href="https://docs.skribly.pl/agent/settings/"><script src="/_astro/prepaint.iife.DfruCCWJ.js"></script><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffdf8"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="preload" href="/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta property="og:type" content="article"><meta property="og:site_name" content="Skribly Docs"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="pl_PL"><meta property="og:url" content="https://docs.skribly.pl/agent/settings/"><meta property="og:title" content="Settings – Skribly Agent | Skribly Docs"><meta property="og:description" content="Every section of Settings in Skribly Agent, option by option with its default, from appearance and trackers to sessions, cost, the command guard, Docker."><meta property="og:image" content="https://docs.skribly.pl/og/agent/settings/image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Settings – Skribly Agent | Skribly Docs"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Settings – Skribly Agent | Skribly Docs"><meta name="twitter:description" content="Every section of Settings in Skribly Agent, option by option with its default, from appearance and trackers to sessions, cost, the command guard, Docker."><meta name="twitter:image" content="https://docs.skribly.pl/og/agent/settings/image.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://skribly.pl/#organization","name":"Skribly","url":"https://skribly.pl/","logo":"https://skribly.pl/icon-512.png","sameAs":["https://docs.skribly.pl/","https://ui.skribly.pl/"]},{"@type":"WebSite","@id":"https://docs.skribly.pl/#website","name":"Skribly Docs","url":"https://docs.skribly.pl/","inLanguage":"en","description":"Guides and reference","publisher":{"@id":"https://skribly.pl/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://docs.skribly.pl/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"TechArticle","@id":"https://docs.skribly.pl/agent/settings/#page","url":"https://docs.skribly.pl/agent/settings/","name":"Settings – Skribly Agent | Skribly Docs","headline":"Settings – Skribly Agent | Skribly Docs","description":"Every section of Settings in Skribly Agent, option by option with its default, from appearance and trackers to sessions, cost, the command guard, Docker.","inLanguage":"en","isPartOf":{"@id":"https://docs.skribly.pl/#website"},"publisher":{"@id":"https://skribly.pl/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://docs.skribly.pl/"},{"@type":"ListItem","position":2,"name":"Skribly Agent","item":"https://docs.skribly.pl/agent/"},{"@type":"ListItem","position":3,"name":"Settings","item":"https://docs.skribly.pl/agent/settings/"}]}]}</script><script src="/vendor/support/support-button.js" data-lift="0" defer></script><link rel="alternate" type="text/markdown" href="https://docs.skribly.pl/agent/settings/index.md"><link rel="sitemap" href="/sitemap-index.xml"/><script src="/scroll-tables.js" defer></script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/middleware.buVmtmUu.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script><link rel="stylesheet" href="/_astro/LinkCard.DFd3hDEa.css"><link rel="stylesheet" href="/_astro/Steps.INesMrRP.css"><link rel="stylesheet" href="/_astro/TabItem.Df8_Xk_q.css"><link rel="stylesheet" href="/_astro/index.OdTruIFY.css"></head><body class="astro-g5ptsecz"><a class="sk-skip-link" href="#content">Skip to content</a><header class="sk-site-header sk-product--docs" data-sk-header><div class="sk-container sk-container--wide sk-site-header__bar"><div class="sk-site-header__brand"><a class="sk-site-header__home" href="/" aria-label="Skribly Docs, home page"><svg class="sk-logo sk-logo--docs" viewBox="0 0 64 64" width="2.125rem" height="2.125rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-docs)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 19h7.2M40.4 23h7.2M40.4 27h4.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-docs)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-docs)" opacity="0.55"/></svg><span class="sk-site-header__name">Skribly Docs</span></a><details class="sk-dropdown sk-ecosystem"><summary class="sk-icon-button sk-ecosystem__toggle" aria-label="Switch product" title="Switch product"><svg class="sk-icon sk-dropdown__chevron" viewBox="0 0 24 24" focusable="false" data-icon="chevron.down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="sk-dropdown__panel"><p class="sk-ecosystem__title" id="sk-ecosystem-docs">Skribly ecosystem</p><ul class="sk-ecosystem__list" aria-labelledby="sk-ecosystem-docs"><li><a class="sk-ecosystem__item sk-product--skribly" href="https://skribly.pl/"><svg class="sk-logo sk-logo--skribly" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-accent)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-accent)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-accent)" opacity="0.55"/></svg><span><strong>Skribly</strong><span>An open AI ecosystem, private and non-commercial</span></span></a></li><li><a class="sk-ecosystem__item sk-product--agent" href="https://agent.skribly.pl/"><svg class="sk-logo sk-logo--agent" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-agent)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.6 19.4l3.6 3.6-3.6 3.6M45.6 28.4h2.6" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-agent)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-agent)" opacity="0.55"/></svg><span><strong>Skribly Agent</strong><span>Where agents work</span><span class="sk-ecosystem__status">Released 1.2.0</span></span></a></li><li><a class="sk-ecosystem__item sk-product--skills" href="https://skills.skribly.pl/"><svg class="sk-logo sk-logo--skills" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-skills)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M44 18.6v8.8M39.6 23h8.8" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-skills)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-skills)" opacity="0.55"/></svg><span><strong>agent-skills</strong><span>Where the rules live</span><span class="sk-ecosystem__status">Released 0.4.0</span></span></a></li><li><a class="sk-ecosystem__item sk-product--mcp" href="https://skribly.pl/docs/cli-and-mcp/"><svg class="sk-icon sk-icon--duo sk-ecosystem__icon" viewBox="0 0 24 24" focusable="false" data-icon="code.terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg><span><strong>skribly mcp</strong><span>One agent starts and reads another over MCP</span><span class="sk-ecosystem__status">Released</span></span></a></li><li><a class="sk-ecosystem__item sk-product--tracker" href="https://skribly.pl/apps/skribly-tracker/"><svg class="sk-logo sk-logo--tracker" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-tracker)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 23.6l2.8 2.8 4.8-5.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-tracker)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-tracker)" opacity="0.55"/></svg><span><strong>Skribly Tracker</strong><span>Issues for people and agents, rebuilt on Node.js</span><span class="sk-ecosystem__status">Live</span></span></a></li><li><a class="sk-ecosystem__item sk-product--hub" href="https://hub.skribly.pl/"><svg class="sk-logo sk-logo--hub" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-hub)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 22.6l3.6-3.6 3.6 3.6v4.8h-7.2z" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-hub)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-hub)" opacity="0.55"/></svg><span><strong>Skribly Hub</strong><span>The console of the platform</span><span class="sk-ecosystem__status">Live</span></span></a></li><li><a class="sk-ecosystem__item sk-product--id" href="https://id.skribly.pl/"><svg class="sk-logo sk-logo--id" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-id)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M44 20.2h.01M40.8 27.2l1.4-2.6h3.6l1.4 2.6" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-id)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-id)" opacity="0.55"/></svg><span><strong>Skribly ID</strong><span>One sign-in</span><span class="sk-ecosystem__status">Live</span></span></a></li><li><a class="sk-ecosystem__item sk-product--api" href="https://api.skribly.pl/"><svg class="sk-logo sk-logo--api" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-api)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 20.6h7.2M45.6 18.6l2 2-2 2M47.6 25.4h-7.2M42.4 23.4l-2 2 2 2" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-api)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-api)" opacity="0.55"/></svg><span><strong>Skribly API</strong><span>One API address</span><span class="sk-ecosystem__status">Live</span></span></a></li><li><a class="sk-ecosystem__item sk-product--docs" href="https://docs.skribly.pl/" aria-current="true"><svg class="sk-logo sk-logo--docs" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-docs)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 19h7.2M40.4 23h7.2M40.4 27h4.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-docs)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-docs)" opacity="0.55"/></svg><span><strong>Skribly Docs</strong><span>Guides and reference</span><span class="sk-ecosystem__status">Live</span></span><span class="sk-ecosystem__here">You are here</span></a></li><li><a class="sk-ecosystem__item sk-product--core" href="https://docs.skribly.pl/core/"><svg class="sk-logo sk-logo--core" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-core)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M42 19h-1.8v8h1.8M46 19h1.8v8h-1.8" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-core)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-core)" opacity="0.55"/></svg><span><strong>Skribly Core</strong><span>Shared contracts for every app</span><span class="sk-ecosystem__status">Released 0.3.0</span></span></a></li><li><a class="sk-ecosystem__item sk-product--ui" href="https://ui.skribly.pl/"><svg class="sk-logo sk-logo--ui" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-ui)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M41.2 19.6h.01M46.8 19.6h.01M41.2 25.4h.01M46.8 25.4h.01" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-ui)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-ui)" opacity="0.55"/></svg><span><strong>Skribly UI</strong><span>Tokens and components</span><span class="sk-ecosystem__status">Live</span></span></a></li></ul><p class="sk-ecosystem__title" id="sk-ecosystem-docs-channels">Stay up to date</p><ul class="sk-ecosystem__list" aria-labelledby="sk-ecosystem-docs-channels"><li><a class="sk-ecosystem__item sk-product--newsletter" href="https://newsletter.skribly.pl/"><svg class="sk-logo sk-logo--newsletter" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-newsletter)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.2 19.6h7.6v6.8h-7.6zM40.6 20.2l3.4 2.8 3.4-2.8" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-newsletter)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-newsletter)" opacity="0.55"/></svg><span><strong>Skribly Newsletter</strong><span>A daily AI digest and a weekly issue checked by a person</span></span></a></li></ul><p class="sk-ecosystem__title" id="sk-ecosystem-docs-around">Around Skribly</p><ul class="sk-ecosystem__list" aria-labelledby="sk-ecosystem-docs-around"><li><a class="sk-ecosystem__item sk-product--status" href="https://status.skribly.pl/"><svg class="sk-logo sk-logo--status" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-status)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M39.6 23.6h2.2l1.4-3.6 2.4 6.8 1.4-3.2h1.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-status)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-status)" opacity="0.55"/></svg><span><strong>Skribly Status</strong><span>Is every Skribly site up</span></span></a></li><li><a class="sk-ecosystem__item sk-product--trust" href="https://trust.skribly.pl/"><svg class="sk-logo sk-logo--trust" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-trust)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M41.8 22.6v-3h4.4v3M40.8 24.2h6.4v2.8h-6.4z" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-trust)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-trust)" opacity="0.55"/></svg><span><strong>Skribly Trust</strong><span>Security, privacy and accessibility</span></span></a></li><li><a class="sk-ecosystem__item sk-product--tools" href="https://tools.skribly.pl/"><svg class="sk-logo sk-logo--tools" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-tools)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.8 27.2L46 22M43.8 19.8l4.4 4.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-tools)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-tools)" opacity="0.55"/></svg><span><strong>Skribly Tools</strong><span>Small tools in the browser</span></span></a></li><li><a class="sk-ecosystem__item sk-product--projects" href="https://projects.skribly.pl/"><svg class="sk-logo sk-logo--projects" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-projects)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 21.8h4.8v4.8h-4.8zM43 21.8v-2.6h4.8v4.8h-2.6" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-projects)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-projects)" opacity="0.55"/></svg><span><strong>Skribly Projects</strong><span>Every part and how far it is</span></span></a></li><li><a class="sk-ecosystem__item sk-product--discord" href="https://dc.skribly.pl/"><svg class="sk-icon sk-icon--duo sk-ecosystem__icon" viewBox="0 0 24 24" focusable="false" data-icon="content.comment" aria-hidden="true"><g class="sk-icon__fill"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></g><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg><span><strong>Discord</strong><span>Talk with the people who build Skribly</span></span></a></li></ul></div></details></div><div class="sk-site-header__quick"><button class="sk-search-button sk-site-header__wide" type="button" data-sk-search-open data-sk-needs-js aria-haspopup="dialog" aria-controls="sk-search" aria-keyshortcuts="Control+K /"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.search" aria-hidden="true"><g class="sk-icon__fill"><circle cx="11" cy="11" r="8"></circle></g><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span>Search</span><kbd class="sk-kbd" aria-hidden="true">Ctrl K</kbd></button><button class="sk-icon-button sk-site-header__narrow" type="button" data-sk-search-open data-sk-needs-js aria-label="Search" aria-haspopup="dialog" aria-controls="sk-search" aria-keyshortcuts="Control+K /"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.search" aria-hidden="true"><g class="sk-icon__fill"><circle cx="11" cy="11" r="8"></circle></g><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button><button class="sk-icon-button" type="button" data-sk-a11y-open data-sk-needs-js aria-controls="sk-a11y-panel" aria-expanded="false" aria-label="Accessibility" title="Open accessibility settings"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="nav.accessibility" aria-hidden="true"><g class="sk-icon__fill"><circle cx="16" cy="4" r="1"></circle></g><circle cx="16" cy="4" r="1"></circle><path d="m18 19 1-7-6 1"></path><path d="m5 8 3-3 5.5 3-2.36 3.5"></path><path d="M4.24 14.5a5 5 0 0 0 6.88 6"></path><path d="M13.76 17.5a5 5 0 0 0-6.88-6"></path></svg></button><button class="sk-icon-button sk-site-header__menu-toggle" type="button" data-sk-menu-toggle data-sk-needs-js aria-expanded="false" aria-controls="sk-site-drawer-docs" aria-label="Menu" data-open="Menu" data-close="Close menu"><span class="sk-burger" aria-hidden="true"><span></span><span></span><span></span></span></button></div><div class="sk-site-header__drawer" id="sk-site-drawer-docs"><nav class="sk-site-nav" aria-label="Documentation sections"><ul class="sk-site-nav__list"><li><a class="sk-site-nav__link" href="/getting-started/">Intro</a></li><li><a class="sk-site-nav__link" href="/agent/" aria-current="page">Agent</a></li><li><a class="sk-site-nav__link" href="/skills/">agent-skills</a></li><li><a class="sk-site-nav__link" href="/tracker/">Tracker</a></li><li><a class="sk-site-nav__link" href="/core/">Core</a></li><li><a class="sk-site-nav__link" href="/ui/">UI</a></li></ul></nav><div class="sk-support-menu" data-sk-support><button class="sk-support-menu__toggle" type="button" aria-expanded="false" aria-controls="sk-support-panel" data-sk-support-toggle data-sk-needs-js><svg class="sk-icon sk-support__heart" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><g class="sk-icon__fill"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></g><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span class="sk-support-menu__label">Support</span></button><div class="sk-support-menu__panel" id="sk-support-panel" role="group" aria-labelledby="sk-support-menu-lead" hidden><p class="sk-support__lead" id="sk-support-menu-lead">Like Skribly? Support development</p><ul class="sk-support-menu__options"><li><a class="sk-support-menu__option" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg class="sk-icon sk-support__icon sk-support__heart" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><g class="sk-icon__fill"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></g><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span><strong>GitHub Sponsors</strong><span>monthly or one-time</span></span><span class="sk-visually-hidden">(opens in a new tab)</span></a></li><li><a class="sk-support-menu__option" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg class="sk-icon sk-support__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg><span><strong>Buy Coffee</strong><span>a one-time tip, BLIK or card</span></span><span class="sk-visually-hidden">(opens in a new tab)</span></a></li></ul></div><div class="sk-support-menu__drawer" role="group" aria-labelledby="sk-support-drawer-lead"><p class="sk-support__lead" id="sk-support-drawer-lead"><svg class="sk-icon sk-support__heart" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><g class="sk-icon__fill"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></g><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>Like Skribly? Support development</p><a class="sk-support__choice" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg class="sk-icon sk-support__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><g class="sk-icon__fill"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></g><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span>GitHub Sponsors</span><span class="sk-visually-hidden">(opens in a new tab)</span></a><a class="sk-support__choice" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg class="sk-icon sk-support__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg><span>Buy Coffee</span><span class="sk-visually-hidden">(opens in a new tab)</span></a></div></div><script type="module" src="/_astro/Support.astro_astro_type_script_index_0_lang.DIZ-YMbh.js"></script><div class="sk-site-header__tools"><nav class="sk-language-switch" aria-label="Language"><ul><li><span lang="en" aria-current="true">English</span></li><li><a href="/pl/agent/settings/" lang="pl" hreflang="pl">Polski</a></li></ul></nav><fieldset class="sk-theme-switch" data-sk-theme-switch><legend class="sk-visually-hidden">Theme</legend><label title="Light"><input type="radio" name="sk-theme-xitzlb" value="light"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="theme.light" aria-hidden="true"><g class="sk-icon__fill"><circle cx="12" cy="12" r="4"></circle></g><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span class="sk-visually-hidden">Light</span></label><label title="Dark"><input type="radio" name="sk-theme-xitzlb" value="dark"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="theme.dark" aria-hidden="true"><g class="sk-icon__fill"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></g><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><span class="sk-visually-hidden">Dark</span></label><label title="High contrast"><input type="radio" name="sk-theme-xitzlb" value="contrast"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="theme.contrast" aria-hidden="true"><g class="sk-icon__fill"><circle cx="12" cy="12" r="10"></circle><path d="M12 18a6 6 0 0 0 0-12v12z"></path></g><circle cx="12" cy="12" r="10"></circle><path d="M12 18a6 6 0 0 0 0-12v12z"></path></svg><span class="sk-visually-hidden">High contrast</span></label><label title="System"><input type="radio" name="sk-theme-xitzlb" value="system" checked><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="theme.system" aria-hidden="true"><g class="sk-icon__fill"><rect rx="2" x="2" y="3" width="20" height="14"></rect></g><rect rx="2" x="2" y="3" width="20" height="14"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg><span class="sk-visually-hidden">System</span></label></fieldset><script type="module" src="/_astro/ThemeSwitch.astro_astro_type_script_index_0_lang.G5fm2ZAl.js"></script></div></div></div></header><script type="module" src="/_astro/SiteHeader.astro_astro_type_script_index_0_lang.C7ESqmu-.js"></script><nav class="sidebar print:hidden" aria-label="Main"><button class="sk-icon-button sk-docs-menu print:hidden astro-5qe3zccj" type="button" popovertarget="starlight__sidebar" aria-expanded="false" aria-label="Menu"><span class="sk-burger astro-5qe3zccj" aria-hidden="true"><span class="astro-5qe3zccj"></span><span class="astro-5qe3zccj"></span><span class="astro-5qe3zccj"></span></span></button><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane"><div class="sidebar-content sl-flex"><sl-sidebar-state-persist data-hash="0sszm1u" class="astro-ipdry5cl"><script aria-hidden="true" src="/_astro/inline.1aa0c01ae74c9d7e.js"></script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Start here</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Overview</span></a></li><li class="astro-rmhv4bp6"><a href="/overview/architecture/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Ecosystem architecture</span></a></li><li class="astro-rmhv4bp6"><a href="/getting-started/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Getting started</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Account and organisation</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/account/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Account and organisation</span></a></li><li class="astro-rmhv4bp6"><a href="/account/errors/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Error reference</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Skribly Agent</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Getting started</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/agent/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Overview</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/install/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Install</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/first-run/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">First run</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/first-workspace/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Your first workspace</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/first-session/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Your first session</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/features/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">All features</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Agents and workspaces</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/agent/workspaces/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Workspaces</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/sessions/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Agents and sessions</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/session-tools/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Session tools</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/chat-tools/" class="astro-rmhv4bp6" title="Ships with the next release of Skribly Agent. Version 1.2.0, the latest release, does not have it yet."><span class="astro-rmhv4bp6">Chat tools</span><span class="sl-badge default small  astro-rmhv4bp6 astro-f4zorn72">Next release</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/remote-view/" class="astro-rmhv4bp6" title="Ships with the next release of Skribly Agent. Version 1.2.0, the latest release, does not have it yet."><span class="astro-rmhv4bp6">Remote view</span><span class="sl-badge default small  astro-rmhv4bp6 astro-f4zorn72">Next release</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/agents/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Supported agents</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/terminals/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Terminals</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/session-history/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Session history</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/inbox/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Attention inbox</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/dashboard/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Dashboard</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Code and changes</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/agent/code/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Editor and files</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/changes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Changes and commits</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/review/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Review notes</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/history/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">History</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/worktrees/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Worktrees</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Plan and tasks</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/agent/tasks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Tasks and trackers</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/plan/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Plan</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/pipelines/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Pipelines</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Quality and usage</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/agent/audits/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Audits</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/audit-rules/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Audit rules</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/usage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Token use board</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/resources/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Resources</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Skills and integrations</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/agent/skills/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Skills</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/token-saving/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Token saving</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/extensions/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Extensions</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/extend/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Extend the agent</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/extend/guide/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Guide: extend the agent</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/extend/word-count/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Example: draft statistics</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/extend/local-summary/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Example: local notes summary</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/extend/project-pulse/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Example: project pulse</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/extend/fork/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Deeper changes</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/plugins/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Plugins and Claude Design</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/mcp/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">MCP servers</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/browser/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Browser</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/docker/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Docker</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/documents/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Documents</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Settings and look</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/agent/settings/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Settings</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/themes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Appearance and themes</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/accessibility/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Accessibility</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/languages/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Languages</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/import-export/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Import and export</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Reference</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/agent/shortcuts/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Keyboard shortcuts</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/cli/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">CLI</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/skribly-mcp/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Skribly MCP server</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/data-and-network/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Data and network</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/updates/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Updates</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/uninstall/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Uninstall</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/troubleshooting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Troubleshooting</span></a></li><li class="astro-rmhv4bp6"><a href="/agent/faq/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">FAQ</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">agent-skills</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/skills/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Overview</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/install/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Install</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/how-it-works/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">How it works</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/train/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Train the skills for your project</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/catalog/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Skills catalog</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">All skills</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/skills/skill/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">All skills</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/adr/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">adr</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/agent-config-audit/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">agent-config-audit</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/api-tests/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">api-tests</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/backend-tests/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">backend-tests</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/blast-radius/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">blast-radius</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/browser-check/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">browser-check</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/ci-setup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">ci-setup</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/commit/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">commit</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/correct/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">correct</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/db-migrations/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">db-migrations</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/debug/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">debug</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/deps-update/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">deps-update</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/design-review/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">design-review</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/deslop/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">deslop</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/docker/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">docker</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/docs-sync/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">docs-sync</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/e2e-check/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">e2e-check</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/e2e-tests/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">e2e-tests</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/estimate/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">estimate</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/framework-guide/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">framework-guide</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/gate-convention/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">gate-convention</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/guide-tests/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">guide-tests</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/handoff/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">handoff</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/i18n/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">i18n</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/improve/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">improve</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/learn/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">learn</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/load-test/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">load-test</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/merge/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">merge</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/newsletter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">newsletter</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/orchestrate/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">orchestrate</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/pagespeed/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">pagespeed</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/perf-backend/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">perf-backend</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/plan/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">plan</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/plan-step/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">plan-step</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/project/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">project</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/project-docs/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">project-docs</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/record-docs/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">record-docs</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/refactor/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">refactor</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/release/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">release</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/release-notes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">release-notes</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/report/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">report</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/review/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">review</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/run-step/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">run-step</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/security-audit/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">security-audit</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/seed/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">seed</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/seo-audit/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">seo-audit</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/slice/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">slice</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/spec/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">spec</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/standard/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">standard</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/task/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">task</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/test-loop/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">test-loop</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/token-saver/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">token-saver</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/tracker-write/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">tracker-write</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/train-skills/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">train-skills</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/upgrade/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">upgrade</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/verify/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">verify</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/wcag-audit/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">wcag-audit</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/skill/writing/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">writing</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/skills/token-cost/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Token cost</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/updates/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Updates</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/uninstall/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Uninstall</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/tooling/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Agent tooling</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/rules/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Rule dictionary</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/all-rules/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">All rules</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/agents/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Supported agents</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/trackers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Trackers</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/commits/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Commits without AI trailers</span></a></li><li class="astro-rmhv4bp6"><a href="/skills/troubleshooting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Troubleshooting</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Skribly Tracker</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Overview and concepts</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/self-hosting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Self-hosting with Docker</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/configuration/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Configuration</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/tokens/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Personal access tokens</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/rest-api/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">REST API guide</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">API reference</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="14"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Overview</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Account</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="15"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/whoami/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Who the token belongs to</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/updateprofile/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Change your name or language</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listusers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">People an issue can be assigned to</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/createuser/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Create a user account (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/changepassword/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Change your password</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listtokens/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Your API tokens, never with the token itself</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/createtoken/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Create an API token; the token is returned once</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/revoketoken/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Revoke one of your API tokens</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/updateuser/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Change a user&#39;s role (admin)</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Projects</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="16"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listprojects/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Active projects</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/createproject/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Create a project with the default board columns (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/getproject/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">One project with its statuses, labels, types and priorities</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/updateproject/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Change the name, description or repository (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/createmeta/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">The choices a new issue of the project offers</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/archiveproject/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Take a project off the project list; it still opens by key (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/restoreproject/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Bring an archived project back (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listmembers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">People of a project with their roles</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/liststatuses/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Statuses of a project in board order</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/createstatus/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Add a status at the end of the workflow (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/updatestatuses/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Rename, recategorise and reorder statuses in one go (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/deletestatus/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Remove an empty status (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listlabels/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Labels of a project by name</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/createlabel/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Add a label (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/deletelabel/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Delete a label and take it off its issues (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listissuetypes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Issue types</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listpriorities/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Priorities; default marks the one a new issue gets</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/syncprojects/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">The projects changed and deleted after a sync point (delta sync, ADR 0064 and ADR 0066)</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Issues</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="17"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listissues/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Filtered, paginated issues (mine is assignee=me and status=open)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/createissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Create an issue</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/getissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">One issue with comments and attachments</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/deleteissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Delete an issue (admin or reporter)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/updateissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Change the fields sent</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/attach/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Upload an attachment</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/downloadattachment/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Download an attachment</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/search/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Text search across all statuses; an exact key comes first</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/issuehistory/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">The changes made to an issue, oldest first, paginated like the issue list</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/summariseissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">A short summary of an issue suggested by the local model, never stored</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/similarissues/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Open issues that may be the same as a new one, found by the local model, never acted on</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/syncissues/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">The issues changed and deleted after a sync point (delta sync, ADR 0064 and ADR 0066)</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Workflow</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="18"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/statuses/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Statuses the issue can move to; current marks the present one</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/setstatus/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Change the status</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/assign/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Assign to me, a user (id or e-mail), or nobody (null)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/moveissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Move an issue on the board to a status and a position</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/watchissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Watch an issue; watching it already changes nothing</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/unwatchissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Stop watching an issue; not watching it changes nothing</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Comments</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="19"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listcomments/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Comments, oldest first</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/comment/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Add a Markdown comment</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/deletecomment/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Delete a comment (its author or an admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/synccomments/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">The comments of an issue changed and deleted after a sync point (delta sync, ADR 0064 and ADR 0066)</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Time</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="20"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listtimeentries/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Logged time</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/logtime/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Log time</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/activities/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Activities for time entries</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Webhooks</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="21"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listwebhooks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">List webhooks (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/createwebhook/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Add a webhook (admin); the secret is returned once</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/getwebhook/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">One webhook (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/deletewebhook/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Remove a webhook (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/updatewebhook/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Change the fields sent (admin); the secret is never returned again</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listwebhookdeliveries/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">The delivery log of a webhook, newest first (admin)</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/testwebhook/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Send a signed ping now and answer with its result (admin)</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Agents</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="22"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/listagentsessions/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">The agent sessions of an issue, newest first, each with its plan and its last activity</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/startagentsession/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Start an agent session on an issue; the person assigned stays the assignee</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/postagentactivity/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Add an activity entry; `waiting` moves the session to waiting, any other kind to working</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/updateagentplan/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Replace the plan of an agent session</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/finishagentsession/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">End an agent session with its outcome</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/api/operations/delegateissue/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Delegate an issue to an installed agent, or take the delegate away with null</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/tracker/webhooks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Webhooks and signing</span></a></li><li class="astro-rmhv4bp6"><a href="/tracker/limits/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">API and webhook limits</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Core</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="23"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/core/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Packages</span></a></li><li class="astro-rmhv4bp6"><a href="/core/contracts/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Contracts</span></a></li><li class="astro-rmhv4bp6"><a href="/core/events/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Events</span></a></li><li class="astro-rmhv4bp6"><a href="/core/manifest/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">App manifest</span></a></li><li class="astro-rmhv4bp6"><a href="/core/connecting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">How apps connect</span></a></li><li class="astro-rmhv4bp6"><a href="/core/local-models/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Local models</span></a></li><li class="astro-rmhv4bp6"><a href="/core/mcp-gateway/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">MCP gateway</span></a></li><li class="astro-rmhv4bp6"><a href="/core/mcp-login/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">skribly-mcp login</span></a></li><li class="astro-rmhv4bp6"><a href="/core/mcp-tools/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">skribly-mcp tools</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Reference</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="24"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/core/reference/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Overview</span></a></li><li class="astro-rmhv4bp6"><a href="/core/reference/events/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Events</span></a></li><li class="astro-rmhv4bp6"><a href="/core/reference/api/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">API conventions</span></a></li><li class="astro-rmhv4bp6"><a href="/core/reference/audit/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Audit</span></a></li><li class="astro-rmhv4bp6"><a href="/core/reference/identity/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Identity</span></a></li><li class="astro-rmhv4bp6"><a href="/core/reference/notifications/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Notifications</span></a></li><li class="astro-rmhv4bp6"><a href="/core/reference/problem/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Problem details</span></a></li><li class="astro-rmhv4bp6"><a href="/core/reference/registry/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Registry</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">UI</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="25"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/ui/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Overview</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Project</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.25rem;"><svg class="sk-icon caret astro-rmhv4bp6" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary><sl-sidebar-restore data-index="26"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/security/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security</span></a></li><li class="astro-rmhv4bp6"><a href="/accessibility/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Accessibility</span></a></li><li class="astro-rmhv4bp6"><a href="/faq/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">FAQ</span></a></li><li class="astro-rmhv4bp6"><a href="/changelog/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Changelog</span></a></li><li class="astro-rmhv4bp6"><a href="/releases/agent-1-2/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Agent 1.2: build an extension by describing it</span></a></li><li class="astro-rmhv4bp6"><a href="/releases/agent-1-1/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Skribly Agent 1.1</span></a></li><li class="astro-rmhv4bp6"><a href="/releases/agent-skills-0-4/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">agent-skills 0.4</span></a></li><li class="astro-rmhv4bp6"><a href="/releases/train-0-3/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Release train 0.3</span></a></li><li class="astro-rmhv4bp6"><a href="/reference/compatibility/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Compatibility</span></a></li><li class="astro-rmhv4bp6"><a href="/authors/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Authors</span></a></li></ul></details></li></ul><script aria-hidden="true" src="/_astro/inline.fb53f7591204c920.js"></script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"></div><fieldset class="sk-theme-switch" data-sk-theme-switch><legend class="sk-visually-hidden">Theme</legend><label title="Light"><input type="radio" name="sk-theme-qbiftw" value="light"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="theme.light" aria-hidden="true"><g class="sk-icon__fill"><circle cx="12" cy="12" r="4"></circle></g><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span class="sk-visually-hidden">Light</span></label><label title="Dark"><input type="radio" name="sk-theme-qbiftw" value="dark"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="theme.dark" aria-hidden="true"><g class="sk-icon__fill"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></g><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><span class="sk-visually-hidden">Dark</span></label><label title="High contrast"><input type="radio" name="sk-theme-qbiftw" value="contrast"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="theme.contrast" aria-hidden="true"><g class="sk-icon__fill"><circle cx="12" cy="12" r="10"></circle><path d="M12 18a6 6 0 0 0 0-12v12z"></path></g><circle cx="12" cy="12" r="10"></circle><path d="M12 18a6 6 0 0 0 0-12v12z"></path></svg><span class="sk-visually-hidden">High contrast</span></label><label title="System"><input type="radio" name="sk-theme-qbiftw" value="system" checked><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="theme.system" aria-hidden="true"><g class="sk-icon__fill"><rect rx="2" x="2" y="3" width="20" height="14"></rect></g><rect rx="2" x="2" y="3" width="20" height="14"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg><span class="sk-visually-hidden">System</span></label></fieldset><nav class="sk-language-switch" aria-label="Language"><ul><li><span lang="en" aria-current="true">English</span></li><li><a href="/pl/agent/settings/" lang="pl" hreflang="pl">Polski</a></li></ul></nav></div></div><div class="sk-support-menu__drawer sk-support--page-list" role="group" aria-labelledby="sk-support-list-lead"><p class="sk-support__lead" id="sk-support-list-lead"><svg class="sk-icon sk-support__heart" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><g class="sk-icon__fill"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></g><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>Like Skribly? Support development</p><a class="sk-support__choice" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg class="sk-icon sk-support__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><g class="sk-icon__fill"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></g><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span>GitHub Sponsors</span><span class="sk-visually-hidden">(opens in a new tab)</span></a><a class="sk-support__choice" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg class="sk-icon sk-support__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg><span>Buy Coffee</span><span class="sk-visually-hidden">(opens in a new tab)</span></a></div></div></sl-sidebar-pane></nav><script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.DC4zszI0.js"></script><main id="content" tabindex="-1" data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><nav class="sk-breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore><ol><li><a href="/">Docs</a></li><li><a href="/agent/">Skribly Agent</a></li><li><span aria-current="page">Settings</span></li></ol></nav><header class="sk-hero sk-hero--page sk-pattern sk-pattern--grid sk-product--docs" data-sk-hero="page"><div class="sk-hero__body"><h1 class="sk-hero__title" id="_top">Settings</h1><p class="sk-hero__lead">Every section of Settings in Skribly Agent, option by option with its default, from appearance and trackers to sessions, cost, the command guard, Docker and updates.</p></div></header><div class="sl-markdown-content">
+<p><strong>Settings</strong> holds everything you can change in Skribly Agent. It has twenty-one sections in a list on the left, and a search field above them that finds any setting by its title, its section or its key. A choice with a default has a reset button next to it. Settings are saved on this device in the data directory; tokens are encrypted with the system keychain. Nothing is sent anywhere when you change a setting.</p>
+<p><img src="/_astro/agent-settings.CvvtcP1r_79mFG.webp" alt="Settings, Appearance and tour, in the night theme: the list of sections on the left, and on the right the theme mode, the text size at 13 px, the interface language, the day and night themes and the app tour" loading="lazy" decoding="async" width="1480" height="920"></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="open-the-view">Open the view</h2><a class="sl-anchor-link" href="#open-the-view"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Open the view”</span></a></div>
+<ul>
+<li>Choose <strong>Settings</strong> in the <strong>Settings</strong> section of the sidebar on the left (the gear), or</li>
+<li>open the command palette (<code dir="auto">⌘K</code>) and choose <strong>Settings</strong>.</li>
+</ul>
+<p>The view remembers the section you used last. Some buttons elsewhere in the app open a section directly. <code dir="auto">⌘</code> is <code dir="auto">Ctrl</code> on Windows and Linux.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-sections">The sections</h2><a class="sl-anchor-link" href="#the-sections"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The sections”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it controls</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Appearance and tour</strong></td>
+<td>Theme mode, text size, accent colour, density, typeface, interface language, themes, the app tour</td>
+<td><a href="#appearance-and-tour">Below</a></td>
+</tr>
+<tr>
+<td><strong>Layout and shortcuts</strong></td>
+<td>The view at start, the sidebar, the panels of a tab, the agent panel, the main shortcuts</td>
+<td><a href="#layout-and-shortcuts">Below</a></td>
+</tr>
+<tr>
+<td><strong>Accessibility</strong></td>
+<td>Text size, display and reading switches</td>
+<td><a href="/agent/accessibility/">Accessibility</a></td>
+</tr>
+<tr>
+<td><strong>Task trackers</strong></td>
+<td>Accounts of Skribly Tracker, Jira, Redmine, GitHub, GitLab and Linear, and watching for changes</td>
+<td><a href="#task-trackers">Below</a></td>
+</tr>
+<tr>
+<td><strong>Git accounts</strong></td>
+<td>Sign-ins for commit activity and private repositories, repository folders, commit identities</td>
+<td><a href="#git-accounts">Below</a></td>
+</tr>
+<tr>
+<td><strong>Agents</strong></td>
+<td>Detection of installed agents, the default agent and model, prompt suggestions, models for task stages, compaction, custom agents</td>
+<td><a href="#agents">Below</a></td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Currency, subscriptions, subscription limits in the title bar (in the next release), budgets, model prices</td>
+<td><a href="#cost">Below</a></td>
+</tr>
+<tr>
+<td><strong>Projects</strong></td>
+<td>Per project: base branch, patterns, checks, dev URL, tracker, permission mode, repositories, worktrees, automation</td>
+<td><a href="#projects">Below</a></td>
+</tr>
+<tr>
+<td><strong>Sessions &amp; control</strong></td>
+<td>Restoring sessions, keeping agents running in tmux, the worktree folder, SSH machines, the control API, the <code dir="auto">skribly</code> command</td>
+<td><a href="#sessions-and-control">Below</a></td>
+</tr>
+<tr>
+<td><strong>Editor &amp; notifications</strong></td>
+<td>Code editor, notifications, muted agents and projects, the tray icon, date, time and number formats, interface language</td>
+<td><a href="#editor-and-notifications">Below</a></td>
+</tr>
+<tr>
+<td><strong>Language and translation</strong></td>
+<td>The interface language and <strong>Translate the Agent</strong>, where you fix a text or add a language</td>
+<td><a href="#language-and-translation">Below</a></td>
+</tr>
+<tr>
+<td><strong>Skills repository</strong></td>
+<td>Where skills are downloaded from</td>
+<td><a href="#skills-repository">Below</a></td>
+</tr>
+<tr>
+<td><strong>Browser for agents</strong></td>
+<td>Sharing the Skribly browser over the Chrome DevTools Protocol</td>
+<td><a href="#browser-for-agents">Below</a></td>
+</tr>
+<tr>
+<td><strong>Docker</strong></td>
+<td>Container monitoring, alerts, the Docker context</td>
+<td><a href="/agent/docker/#settings--docker">Docker</a></td>
+</tr>
+<tr>
+<td><strong>Command guard</strong></td>
+<td>Asking before dangerous commands of agents, and the permission policy of the machine</td>
+<td><a href="#command-guard">Below</a></td>
+</tr>
+<tr>
+<td><strong>Privacy and network</strong></td>
+<td>Every connection, folder and port of the app, and the switch that turns the network off</td>
+<td><a href="#privacy-and-network">Below</a></td>
+</tr>
+<tr>
+<td><strong>Updates</strong></td>
+<td>The version, update checks, test releases, the data directory</td>
+<td><a href="#updates">Below</a></td>
+</tr>
+<tr>
+<td><strong>Experimental</strong></td>
+<td>Switches for features that pass their tests but were not tried against the real tool</td>
+<td><a href="#experimental">Below</a></td>
+</tr>
+<tr>
+<td><strong>Import and export</strong></td>
+<td>Data archive, import from Herdr, agent files</td>
+<td><a href="#import-and-export">Below</a></td>
+</tr>
+<tr>
+<td><strong>Extensions</strong></td>
+<td>Plugins with their own code: the way to their review page, where you also build one by describing it</td>
+<td><a href="#extensions">Below</a></td>
+</tr>
+<tr>
+<td><strong>About and authors</strong></td>
+<td>Version, update channel, authors, licence, library licences and links</td>
+<td><a href="#about-and-authors">Below</a></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-to-change-a-setting">How to change a setting</h2><a class="sl-anchor-link" href="#how-to-change-a-setting"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How to change a setting”</span></a></div>
+<ol role="list" class="sl-steps">
+<li>
+<p>Open <strong>Settings</strong> and choose the section in the list on the left.</p>
+</li>
+<li>
+<p>Change the option. Switches, lists and buttons take effect at once; a toast confirms it.</p>
+</li>
+<li>
+<p>For text fields (the worktree folder, the repository address, project fields) leave the field or press <strong>Save</strong>. A project form has its own <strong>Save</strong>.</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="appearance-and-tour">Appearance and tour</h2><a class="sl-anchor-link" href="#appearance-and-tour"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Appearance and tour”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Theme mode</strong></td>
+<td><strong>Day</strong>, <strong>Night</strong>, <strong>High contrast</strong> or <strong>Follow the system</strong>. The sun and moon icon on the top bar changes it too</td>
+<td>Follow the system</td>
+</tr>
+<tr>
+<td><strong>Text size</strong></td>
+<td>The text of the interface, the editor and the terminals, from 12 to 16 px</td>
+<td>13 px</td>
+</tr>
+<tr>
+<td><strong>Accent colour</strong></td>
+<td>Buttons, selection and focus: <strong>Like the theme</strong>, or blue, green, violet, teal or magenta. The high contrast theme keeps its own</td>
+<td>Like the theme</td>
+</tr>
+<tr>
+<td><strong>Interface density</strong></td>
+<td><strong>Compact</strong> or <strong>Comfortable</strong>: the height of buttons, fields and text</td>
+<td>Compact</td>
+</tr>
+<tr>
+<td><strong>Typeface</strong></td>
+<td><strong>Inter</strong> from the Skribly kit or the <strong>System</strong> font</td>
+<td>Inter</td>
+</tr>
+<tr>
+<td><strong>Interface language</strong></td>
+<td>One of the twelve installed languages, <strong>Follow the system</strong>, or a machine translated one; see <a href="/agent/languages/">Languages</a></td>
+<td>Polish</td>
+</tr>
+<tr>
+<td><strong>Day and night themes</strong></td>
+<td>Opens the Appearance view to choose themes from VS Code, Cursor, Windsurf or Open VSX; see <a href="/agent/themes/">Themes</a></td>
+<td>Skribly day and Skribly night</td>
+</tr>
+<tr>
+<td><strong>App tour</strong></td>
+<td><strong>Run now</strong> starts the animated tour</td>
+<td>Shown once on first launch</td>
+</tr>
+<tr>
+<td><strong>Show the tour on next launch</strong></td>
+<td><strong>Reset tour</strong> shows it again at the next start</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Getting started on the Dashboard</strong></td>
+<td><strong>Show again</strong> brings back the starter checklist on the Dashboard</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Shortcuts and documentation</strong></td>
+<td>Opens the shortcut list and the Help view</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="layout-and-shortcuts">Layout and shortcuts</h2><a class="sl-anchor-link" href="#layout-and-shortcuts"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Layout and shortcuts”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>View at start</strong></td>
+<td>The view shown after the app starts, or <strong>Last open view</strong></td>
+<td>Dashboard</td>
+</tr>
+<tr>
+<td><strong>Side panel pinned at start</strong></td>
+<td>The section panel of the sidebar stands beside the content instead of opening over it</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Labels under rail icons</strong></td>
+<td>The names of the sections under the icons of the sidebar</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Side panel width</strong></td>
+<td>Narrow, normal or wide</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td><strong>Panels in one tab</strong></td>
+<td>How many agent and terminal panels a tab holds before the next one opens in a new tab, 1 to 6</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>A new panel goes</strong></td>
+<td>Beside the other panels or below them</td>
+<td>Beside</td>
+</tr>
+<tr>
+<td><strong>Agent panel at start</strong></td>
+<td>As it was at quit, always open or always closed</td>
+<td>As at quit</td>
+</tr>
+<tr>
+<td><strong>Agent panel width</strong></td>
+<td>320 to 760 px; dragging the edge of the panel saves it too</td>
+<td>400 px</td>
+</tr>
+<tr>
+<td><strong>Command palette</strong>, <strong>Agent panel</strong>, <strong>Attention inbox</strong></td>
+<td>The shortcut of each</td>
+<td><code dir="auto">⌘K</code>, <code dir="auto">⌘⇧A</code>, <code dir="auto">⌘⇧U</code></td>
+</tr>
+<tr>
+<td><strong>Fold or unfold the sidebar</strong></td>
+<td>One key without a modifier</td>
+<td><code dir="auto">[</code></td>
+</tr>
+<tr>
+<td><strong>Views under digits</strong></td>
+<td><code dir="auto">⌘1</code> to <code dir="auto">⌘9</code> open the views in the order of the sidebar</td>
+<td>On</td>
+</tr>
+</tbody>
+</table>
+<p>A shortcut needs <code dir="auto">⌘</code> or <code dir="auto">Ctrl</code>, or is an F key. The app refuses one that the system keeps, such as <code dir="auto">⌘C</code> or <code dir="auto">⌘Q</code>, or that another action already has. <code dir="auto">⌘⇧P</code> always opens the palette too.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="task-trackers">Task trackers</h2><a class="sl-anchor-link" href="#task-trackers"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Task trackers”</span></a></div>
+<p>The accounts themselves are described in <a href="/agent/tasks/#how-to-connect-a-tracker">Tasks and trackers</a>. The section also has one switch:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Watch trackers for changes</strong></td>
+<td>While the window is open, asks the tracker only for tasks changed since the last check, less often when the window has no focus and not at all when it is hidden. A changed task gets a marker and a notification, and an agent gets only the new comments at start</td>
+<td>On</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="git-accounts">Git accounts</h2><a class="sl-anchor-link" href="#git-accounts"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Git accounts”</span></a></div>
+<p>Accounts for GitHub, GitLab, Bitbucket, Gitea and Azure DevOps are used for the commit activity card of the Dashboard and for cloning private repositories. The section also keeps the <strong>Repository folders</strong> that are scanned for activity and <strong>Your commit identities</strong>, the e-mail addresses your commits are counted under. See <a href="/agent/dashboard/">Dashboard</a> and <a href="/agent/first-workspace/">First workspace</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="agents">Agents</h2><a class="sl-anchor-link" href="#agents"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Agents”</span></a></div>
+<p>Skribly looks for agents in the <code dir="auto">PATH</code> of your login shell and in the usual install folders.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Detect again</strong></td>
+<td>Runs the detection again; the result is cached for five minutes</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Default agent</strong></td>
+<td>The agent suggested for tasks, audits, skills and commit fixes</td>
+<td>Claude Code</td>
+</tr>
+<tr>
+<td><strong>Default model</strong></td>
+<td>Per agent, the model a new session starts with. A resumed session keeps its own</td>
+<td>Empty: the agent’s own default</td>
+</tr>
+<tr>
+<td><strong>Prompt suggestions</strong></td>
+<td>While you type to an agent, <code dir="auto">/</code> lists the project’s skills next to the agent’s commands, other text matches your <strong>Saved prompts</strong>, and an empty field offers starters such as resuming the task or reviewing the diff</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Models by task size</strong></td>
+<td>Per agent, the model and effort the stages of a task suggest: <strong>By size</strong>, <strong>Always the same</strong> or <strong>No suggestion</strong></td>
+<td>No suggestion</td>
+</tr>
+<tr>
+<td><strong>Started at once in the background</strong></td>
+<td>How many sessions of the start queue, such as estimates of several tasks, start together, 1 to 6</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Offer to compact from</strong></td>
+<td>From this context size, or at 80% of a known context window, the bar of an idle Claude Code session shows <strong>Compact</strong>, which types <code dir="auto">/compact</code>. <strong>Never</strong> turns it off</td>
+<td>150,000 tokens</td>
+</tr>
+<tr>
+<td><strong>Compact automatically</strong></td>
+<td>When a Claude Code turn ends above that threshold, the app types <code dir="auto">/compact</code> itself, once until the context falls below it again</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Concurrency pools</strong></td>
+<td>Named limits on how many pipeline steps or runs of that name work at once; the rest wait in order</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Agent cards</td>
+<td>The version and path of an installed agent, an install button for the others, and a link to its documentation. A badge says whether the agent has a headless mode, which chat and pipelines use, or only a terminal. When a newer version of a CLI installed with npm is out, the card offers <strong>Update</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Custom agents</strong></td>
+<td>Any command-line tool as an agent: a name, a command, optional arguments, an optional resume command in which <code dir="auto">{id}</code> stands for the session id, and a colour. The first message is passed as the last argument</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>Custom agents appear in <strong>New session</strong> and can be controlled with the <a href="/agent/cli/"><code dir="auto">skribly</code> command</a> as <code dir="auto">custom:&lt;id&gt;</code>. See also <a href="/agent/agents/">Supported agents</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cost">Cost</h2><a class="sl-anchor-link" href="#cost"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Cost”</span></a></div>
+<p>Cost shows what the tokens of your agents would cost next to the token counts. It is an estimate made on this computer from the session files the agents leave and a dated price table. Skribly never blocks anything because of a budget. See <a href="/agent/usage/">Token use</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show cost</strong></td>
+<td>One switch for the whole app</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Places</td>
+<td>One switch each for the usage board, the token chart, the Dashboard, the session toolbar and the tray menu</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Currency</strong></td>
+<td>USD, EUR, PLN and other common codes, or any ISO 4217 code</td>
+<td>USD</td>
+</tr>
+<tr>
+<td><strong>Rate typed by hand</strong></td>
+<td>How much of your currency one USD costs</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Daily ECB rate</strong></td>
+<td>Downloads the reference rates of the European Central Bank, at most every 12 hours; the only network call of Cost</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Decimal places</strong></td>
+<td>0 to 4 digits after the decimal point</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Tiny amounts as “&lt; 0.01”</strong></td>
+<td>Shows that a cost exists instead of a zero</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Subscription per agent</td>
+<td>Labels the cost as an API equivalent and shows the plan and its monthly price next to it. Agents: Claude Code, Codex, Copilot CLI</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Copilot CLI: premium request price</strong></td>
+<td>Empty means in the plan; a price makes the cost premium requests times that price</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>Budgets</td>
+<td>Daily and monthly limits in total and per agent, shown as a quiet bar on the usage board</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Notify at 80%</strong>, <strong>Notify at 100%</strong></td>
+<td>One system notification per budget and period</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Model prices</strong></td>
+<td>The table in force. You can change a price, add a model with the names it has in your session files, and reset one model or all</td>
+<td>The shipped table</td>
+</tr>
+<tr>
+<td><strong>Subscription limits in the title bar</strong></td>
+<td><em>In the next release.</em> One button per agent with the most used limit window of a Claude Code or Codex subscription; see below</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Claude Code limits recorder</strong></td>
+<td><em>In the next release.</em> <strong>Install the recorder</strong> and <strong>Remove the recorder</strong>; see below</td>
+<td>Not installed</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="subscription-limits-in-the-title-bar">Subscription limits in the title bar</h3><a class="sl-anchor-link" href="#subscription-limits-in-the-title-bar"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Subscription limits in the title bar”</span></a></div>
+<aside aria-label="In the next release" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><span class="sl-kit-icon" style="--sl-icon-size:1em;"><svg class="sk-icon starlight-aside__icon" viewBox="0 0 24 24" focusable="false" data-icon="status.info" aria-hidden="true"><g class="sk-icon__fill"><circle cx="12" cy="12" r="10"></circle></g><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></span>In the next release</p><div class="starlight-aside__content"><p>Not in Skribly Agent 1.2.0 yet: 1.2.0 has no limit buttons in the title bar and no recorder in <strong>Settings → Cost</strong>.</p></div></aside>
+<p>With a Claude or Codex subscription, the title bar shows how much of each limit window is used: one button per agent with its most used window, for example <code dir="auto">Claude 81%</code>. The tooltip lists every window with the time it resets. From 80% the number turns to the warning colour, at 100% to the error colour. The button opens <strong>Settings → Cost</strong>. Below 1100 px of window width the buttons hide, so the narrow title bar keeps its search and actions.</p>
+<ul>
+<li><strong>Claude Code</strong> reports its 5-hour and weekly limits only to a status-line command. <strong>Install the recorder</strong> asks first and names the file, then sets <code dir="auto">statusLine</code> in Claude Code’s <code dir="auto">settings.json</code> to a small script in the app’s data directory. The file is copied to <code dir="auto">backups/plan-limits</code> first and edited in place, so your other keys stay. If you already had a status line, the script runs it with the same input, so it keeps showing. The script saves only the percentages and reset times of the two windows, never a prompt, folder or session id. The numbers appear after the next Claude Code answer. The script needs <code dir="auto">node</code> on the <code dir="auto">PATH</code>.</li>
+<li><strong>Remove the recorder</strong> puts your previous status line back and deletes the script and the saved numbers. If the status line was changed by hand since the install, Skribly does not overwrite it and says so.</li>
+<li><strong>Codex</strong> writes its limits into every session file. Once you allow reading its history (<strong>Settings → Privacy and network</strong>), the app reads the end of the newest session file. Nothing is installed or written for Codex.</li>
+</ul>
+<p>The numbers are read when the window opens, when it comes back to the front and every 3 minutes while it is visible; nothing runs while the window is hidden. A window whose reset time has passed is not shown, and numbers older than six hours are marked in the tooltip. Turn off <strong>Subscription limits in the title bar</strong> to stop the whole feature.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="projects">Projects</h2><a class="sl-anchor-link" href="#projects"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Projects”</span></a></div>
+<p>Open a project in the list and press <strong>Configure</strong>. <strong>Detect</strong> reads the conventions of the repository again.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name and colour</strong></td>
+<td>How the project appears in the app</td>
+<td>The folder name</td>
+</tr>
+<tr>
+<td><strong>Base branch</strong></td>
+<td>The branch worktrees and task branches start from</td>
+<td>Detected</td>
+</tr>
+<tr>
+<td><strong>Branch pattern</strong></td>
+<td><code dir="auto">{key}</code> is the task key, <code dir="auto">{slug}</code> the lower-case title with hyphens</td>
+<td><code dir="auto">feature/{key}-{slug}</code></td>
+</tr>
+<tr>
+<td><strong>Commit pattern</strong></td>
+<td><code dir="auto">{type}</code>, <code dir="auto">{scope}</code>, <code dir="auto">{subject}</code>, <code dir="auto">{key}</code>, for example <code dir="auto">{type}({scope}): {subject}</code></td>
+<td>Empty: taken from the history</td>
+</tr>
+<tr>
+<td><strong>Commit language</strong></td>
+<td><strong>Automatic</strong>, <strong>Polish</strong> or <strong>English</strong></td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td><strong>Dev-mode app URL</strong></td>
+<td>Opened by the browser preview and the WCAG and SEO audits</td>
+<td>Detected</td>
+</tr>
+<tr>
+<td><strong>Project tracker</strong></td>
+<td>The account tasks come from, and the project, repository or team in it</td>
+<td>None: all trackers</td>
+</tr>
+<tr>
+<td><strong>Checks</strong></td>
+<td>Commands separated by commas that agents run before handing work back</td>
+<td>Detected</td>
+</tr>
+<tr>
+<td><strong>Default permission mode</strong></td>
+<td>The mode a new chat of the project starts in: <strong>Supervised</strong>, <strong>Accept edits</strong> or <strong>Full access</strong>; see <a href="/agent/sessions/#permission-modes">Permission modes</a></td>
+<td>Accept edits</td>
+</tr>
+<tr>
+<td><strong>Project repositories</strong></td>
+<td>More repository folders in one project. The Code view groups their changes and has a repository picker</td>
+<td>The project folder only</td>
+</tr>
+<tr>
+<td><strong>Worktree</strong></td>
+<td>When the main folder is busy with another task: ask whether to work in parallel, or always do it. Also a setup command and local files, such as <code dir="auto">.env</code>, for a new worktree, and <strong>Remove free worktrees</strong></td>
+<td>Ask</td>
+</tr>
+<tr>
+<td><strong>Agent automation</strong></td>
+<td><strong>Commit</strong>, <strong>Push</strong> and <strong>Merge</strong>, each <strong>Ask first</strong>, <strong>Do it without asking</strong> or <strong>Never</strong>. Every agent of the project gets the levels, and with the command guard on, the Claude Code hook enforces them</td>
+<td>Ask first</td>
+</tr>
+<tr>
+<td><strong>WSL (Windows)</strong></td>
+<td>Runs the panes of the project in a WSL distribution. Shown after <strong>Settings → Experimental → Panes in WSL (Windows)</strong> is on</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>Detection works like this:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>How it is detected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base branch</td>
+<td>The first existing one of <code dir="auto">develop</code>, <code dir="auto">main</code>, <code dir="auto">master</code>, falling back to the first local branch</td>
+</tr>
+<tr>
+<td>Checks</td>
+<td><code dir="auto">npm run lint</code>, <code dir="auto">typecheck</code> and <code dir="auto">test</code> when present in <code dir="auto">package.json</code>, <code dir="auto">composer test</code>, <code dir="auto">python manage.py test</code>, and <code dir="auto">pytest</code> when there is only a <code dir="auto">pyproject.toml</code></td>
+</tr>
+<tr>
+<td>Dev URL</td>
+<td>The port from <code dir="auto">--port</code> in the <code dir="auto">dev</code> or <code dir="auto">start</code> script, otherwise <code dir="auto">5173</code> for Vite and <code dir="auto">3000</code> for everything else</td>
+</tr>
+</tbody>
+</table>
+<p>Skribly never adds a <code dir="auto">Co-Authored-By</code> trailer to a commit. <strong>Remove from the list</strong> takes the project out of Skribly and leaves its files alone.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sessions-and-control">Sessions and control</h2><a class="sl-anchor-link" href="#sessions-and-control"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sessions and control”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Restore sessions after restart</strong></td>
+<td>Tabs, splits and panes return. An agent with a native session id resumes its conversation; other panes start a fresh shell in the same folder</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Agents keep running through a restart</strong></td>
+<td>macOS and Linux, needs <code dir="auto">tmux</code>: local panes run in tmux sessions on a separate server, so quitting or updating the app only detaches them and the next start attaches again</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Worktree directory</strong></td>
+<td>Where worktrees for agents are created. Removing a worktree never deletes its branch</td>
+<td>Empty: <code dir="auto">~/.skribly/worktrees/&lt;repo&gt;/&lt;branch&gt;</code></td>
+</tr>
+<tr>
+<td><strong>SSH machines</strong></td>
+<td>A name and <code dir="auto">user@host</code> or an alias from <code dir="auto">~/.ssh/config</code>. Skribly opens <code dir="auto">ssh -t</code> and runs the agent there; it stores no passwords</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Local control API</strong></td>
+<td>Lets agents and scripts control panes. Listens on <code dir="auto">127.0.0.1</code> only; the badge shows the port</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Remote view</strong></td>
+<td>In the next release. Shows the chat threads and terminal panes in a phone or a browser on the same local network, with <strong>Copy link</strong> for each address; see <a href="/agent/remote-view/">Remote view and guest share</a></td>
+<td>Off at every start</td>
+</tr>
+<tr>
+<td><strong>Control from the phone</strong></td>
+<td>In the next release. Shows while the remote view runs and lets its pages send a message to a chat and answer an approval</td>
+<td>Off every time the view starts</td>
+</tr>
+<tr>
+<td><strong>skribly command</strong></td>
+<td><strong>Install</strong> adds the command to your <code dir="auto">PATH</code></td>
+<td>Not installed</td>
+</tr>
+<tr>
+<td><strong>“skribly” skill for agents</strong></td>
+<td><strong>Install</strong> in a chosen project teaches Claude Code and Codex to delegate work</td>
+<td>Not installed</td>
+</tr>
+</tbody>
+</table>
+<p>Under the options the section shows copyable configurations for the MCP server of Skribly, in <strong>Read only (default)</strong> or <strong>With writes (–allow-writes)</strong> form. See <a href="/agent/cli/">The skribly command</a> and <a href="/agent/skribly-mcp/">The Skribly MCP server</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="editor-and-notifications">Editor and notifications</h2><a class="sl-anchor-link" href="#editor-and-notifications"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Editor and notifications”</span></a></div>
+<p><img src="/_astro/agent-settings-general.shIGNRKM_1u0fWQ.webp" alt="Settings, Editor and notifications: the code editor list, switches for notifications and their sound, lists of muted agents and projects, and the interface language list" loading="lazy" decoding="async" width="1480" height="920"></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Code editor</strong></td>
+<td>Opens files from the Code, Audits and Skills views: VS Code, Cursor, Windsurf or <strong>System default app</strong></td>
+<td>VS Code</td>
+</tr>
+<tr>
+<td><strong>Notifications</strong></td>
+<td>A system notification when an agent finishes or waits for you</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Notification sound</strong></td>
+<td>Plays a sound with a notification</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>When an agent waits for a decision</strong>, <strong>When an agent finishes a turn</strong></td>
+<td>A system notification for each of these events, for a session out of sight</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Messages in the window</strong></td>
+<td>A short message in the corner of the window for the same events</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Muted agents</strong></td>
+<td>No system notifications from the checked agents; they still reach the attention inbox</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Muted projects</strong></td>
+<td>The same for projects. Several notifications within a few seconds fold into one</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Tray icon</strong></td>
+<td>The icon in the menu bar or system tray, with the waiting count and its menu</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>A closed window keeps the app in the tray</strong></td>
+<td>Windows and Linux: agents keep working after the window closes. On macOS the app always stays</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Date format</strong>, <strong>Time format</strong>, <strong>Number format</strong></td>
+<td><strong>Like the interface language</strong>, or a fixed form such as <code dir="auto">2026-12-31</code>, the 24-hour or 12-hour clock, or <code dir="auto">1 234,5</code></td>
+<td>Like the interface language</td>
+</tr>
+<tr>
+<td><strong>Interface language</strong></td>
+<td>An installed language, <strong>Follow the system</strong>, or a machine translated one</td>
+<td>Polish</td>
+</tr>
+</tbody>
+</table>
+<p>A notification appears only when you are not looking at the session: the window is in the background or its pane is not on screen. See <a href="/agent/inbox/">Attention inbox</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="skills-repository">Skills repository</h2><a class="sl-anchor-link" href="#skills-repository"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Skills repository”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git repository address</strong></td>
+<td>Where skills are downloaded from. Any address <code dir="auto">git clone</code> accepts, HTTPS or SSH; an SSH address needs a key in <code dir="auto">ssh-agent</code></td>
+<td><code dir="auto">https://github.com/skribly/agent-skills.git</code></td>
+</tr>
+<tr>
+<td><strong>Restore default</strong></td>
+<td>Goes back to the default address</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>After a change, synchronise the repository in the Skills view. See <a href="/agent/skills/">Skills</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="language-and-translation">Language and translation</h2><a class="sl-anchor-link" href="#language-and-translation"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Language and translation”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interface language</strong></td>
+<td>One of the twelve installed languages, <strong>Follow the system</strong>, or one of about fifty machine translated ones. A change applies at once, without a restart</td>
+<td>Polish</td>
+</tr>
+<tr>
+<td><strong>Translate the Agent</strong></td>
+<td>Shows how complete each language is, the English source beside your text, <strong>Save</strong>, <strong>Add language</strong>, the <strong>JSON template</strong> and <strong>PO template</strong>, <strong>Import file…</strong> and <strong>Delete my changes</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Installed languages and saved translations work with no network. See <a href="/agent/languages/">Languages</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="browser-for-agents">Browser for agents</h2><a class="sl-anchor-link" href="#browser-for-agents"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Browser for agents”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Share browser with agents</strong></td>
+<td>Opens the Chrome DevTools Protocol on <code dir="auto">127.0.0.1</code> so agents can use the Skribly browser</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>1024 to 65535. Change it if the port is taken</td>
+<td>9333</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>Says whether a restart is needed: the port opens at startup</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>MCP configuration</strong></td>
+<td>Copyable setup for Claude Code, Codex, Cursor, Gemini CLI and Playwright MCP</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><span class="sl-kit-icon" style="--sl-icon-size:1em;"><svg class="sk-icon starlight-aside__icon" viewBox="0 0 24 24" focusable="false" data-icon="status.warning" aria-hidden="true"><g class="sk-icon__fill"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path></g><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span>Caution</p><div class="starlight-aside__content"><p>While sharing is on, every program on this computer can connect to the port, and tabs with signed-in accounts are visible. Turn it on when you work with agents. See <a href="/agent/browser/">Browser</a> and <a href="/agent/troubleshooting/#the-browser-port-is-in-use">Troubleshooting</a>.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="command-guard">Command guard</h2><a class="sl-anchor-link" href="#command-guard"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Command guard”</span></a></div>
+<p>The guard makes agents ask before a dangerous command and lets you choose groups of commands each agent may run without asking. It is <strong>off by default</strong>, and until you turn it on and confirm the list of files, Skribly writes nothing into the configuration of any agent. It is a safety net, not a sandbox.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Turn on the guard</strong></td>
+<td>Previews the files that change, then writes after you confirm. Turning it off removes exactly the entries Skribly added</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>Claude Code, Codex and OpenCode</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Groups per agent</td>
+<td><strong>Read and search</strong>, <strong>Edit files</strong>, <strong>Git</strong>, <strong>Push</strong>, <strong>Build and tests</strong>, <strong>Everything</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Always ask</strong></td>
+<td>A read-only list of what always asks, whatever you tick: deleting files, discarding git changes, rewriting history, wiping databases, removing containers, killing processes, publishing packages, <code dir="auto">sudo</code> and piping a download into a shell</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>To change the groups, change the ticks and press <strong>Preview and apply changes</strong>. The dialog lists every file, whether it is created or extended, and each entry; <strong>Write to the files</strong> saves a copy of each existing file first.</p>
+<p><strong>Other models through OpenCode</strong>, at the end of the section, adds a provider compatible with the OpenAI API to the configuration of OpenCode: an <strong>Identifier</strong>, a <strong>Name in OpenCode</strong>, the <strong>API address</strong>, the <strong>Environment variable with the key</strong> and the models. The key itself is never typed here: OpenCode reads it from that variable when it starts. A preview shows the file and the exact entry before anything is written.</p>
+<p>Below the guard, <strong>Permission policy</strong> shows the <strong>Effective caps</strong> of a managed policy and a form for <strong>Policy for this machine</strong>: the highest allowed permission mode, whether the command guard must be on, whether the app’s network calls must be off, whether automatic updates are forbidden, and which agents are allowed. A policy is read from <code dir="auto">policy.json</code> in the data directory, from <code dir="auto">~/.skribly/policy.json</code> and from <code dir="auto">.skribly/policy.json</code> in the project. The strictest cap wins, and the switches it caps are disabled.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="privacy-and-network">Privacy and network</h2><a class="sl-anchor-link" href="#privacy-and-network"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Privacy and network”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No network calls by the app</strong></td>
+<td>Stops every call of the app itself before anything is sent: update checks, translation, themes, trackers, Git accounts, the skills repository, plugin requests and the ECB rate. Addresses on <code dir="auto">localhost</code> stay open. The tray menu has the same switch</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Trust the system certificate store</strong></td>
+<td>Adds the system’s root certificates to the app’s, in memory only, so trackers behind a company VPN or a TLS-inspecting proxy work</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Agent history files</strong></td>
+<td>Your answer, per agent, to the question asked before the app first reads the history files of Claude Code, Codex or Copilot CLI. You can change it here</td>
+<td>Asked once</td>
+</tr>
+</tbody>
+</table>
+<p>Below the switches the section lists <strong>What the switch does not cover</strong>, <strong>The app’s network calls</strong> (to, what, when, why, and whether a token is sent), <strong>Folders outside the app’s data folder</strong> and the <strong>Local ports</strong>. See <a href="/agent/data-and-network/">Data and network</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="updates">Updates</h2><a class="sl-anchor-link" href="#updates"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Updates”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Check for updates</strong></td>
+<td>Checks now and shows the state</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Update automatically</strong></td>
+<td>Checks at startup and every 4 hours, downloads in the background and installs when you quit</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Test releases (beta)</strong></td>
+<td>Also installs prereleases. <strong>About and authors</strong> names the channel</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Data directory</strong></td>
+<td><strong>Show</strong> opens the folder; the copy button copies its path</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/agent/updates/">Updates</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="experimental">Experimental</h2><a class="sl-anchor-link" href="#experimental"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Experimental”</span></a></div>
+<p>Features that pass their tests but were not tried against the real tool they depend on. Each switch is off by default, and while it is off its feature is hidden and does nothing.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What turning it on does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Command guard for Codex</strong></td>
+<td><strong>Settings → Command guard</strong> offers Codex as well</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Panes in WSL (Windows)</strong></td>
+<td><strong>Settings → Projects</strong> shows <strong>WSL (Windows)</strong></td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>The Skribly MCP server in every agent pane</strong></td>
+<td>Every Claude Code and Codex pane the app starts gets the read-only <a href="/agent/skribly-mcp/">Skribly MCP server</a> through the agent’s own flags, with no configuration file changed</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="import-and-export">Import and export</h2><a class="sl-anchor-link" href="#import-and-export"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Import and export”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Export your data</strong></td>
+<td>Ticks for what goes into the archive (projects, pipelines, extensions, app settings, the task list, usage numbers) and <strong>Export…</strong>, which saves a <code dir="auto">.zip</code>. Tokens, passwords and API keys are never in it</td>
+</tr>
+<tr>
+<td><strong>Import from an archive</strong></td>
+<td><strong>Choose an archive…</strong> shows a preview, line by line; nothing changes until you tick it and press <strong>Import selected</strong></td>
+</tr>
+<tr>
+<td><strong>Import from other tools</strong></td>
+<td>Reads Herdr and the rules, commands, skills and MCP entries of your agents, and offers them with a preview</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/agent/import-export/">Import and export</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="extensions">Extensions</h2><a class="sl-anchor-link" href="#extensions"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Extensions”</span></a></div>
+<p>The section says that plugins come from the <code dir="auto">extensions</code> folder of the data directory, and that each runs in its own hidden window without Node and without the network, only with the permissions you grant, and only after you enable it. <strong>Open “Extend the agent”</strong> opens their review page. See <a href="/agent/extend/">Extend the agent</a>.</p>
+<p>On that page, <strong>Describe a new extension</strong> lets one of your coding agents build a plugin for you. Its form has these options:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>The agent that builds it. Only <strong>Claude Code</strong> and <strong>Codex</strong> can build, because the app can guard them</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Time limit (minutes)</strong></td>
+<td>The app stops the agent when the time is spent, 5 to 120</td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Budget (USD)</strong></td>
+<td>The app stops the agent when the session cost reaches it, 0.25 to 10. It applies only to Claude Code, when the app may read its history</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>A build has no network. In the next release it also installs no packages: a plugin is self-contained, and any third-party code is copied into its folder, where the review page shows it. In 1.2.0 a build may install packages after it asks you.</p>
+<p>Nothing is enabled automatically: a finished build opens the review page. See <a href="/agent/extend/#build-from-a-wish">Build from a wish</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="about-and-authors">About and authors</h2><a class="sl-anchor-link" href="#about-and-authors"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “About and authors”</span></a></div>
+<p>The version, the update channel with <strong>Check for updates</strong>, the co-authors with their GitHub and LinkedIn links, the MIT licence, <strong>Library licences</strong> with every package the app ships and its licence, and links to the repository, issues, changelog and documentation. The <strong>Help</strong> view and the help menu of the title bar open this section too.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-directory">Data directory</h2><a class="sl-anchor-link" href="#data-directory"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Data directory”</span></a></div>
+<p><strong>Settings → Updates → Data directory → Show</strong> opens the folder that holds settings, projects, tracker accounts with their encrypted keys, the layout, sessions, the skills repository, downloaded themes, the history of pipelines, and the plugins of <a href="/agent/extend/">Extend the agent</a> with their history.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tips">Tips</h2><a class="sl-anchor-link" href="#tips"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tips”</span></a></div>
+<ul>
+<li>A setting you cannot find is often in the view it belongs to: pipelines, audits and the browser keep their options on their own page.</li>
+<li><strong>Privacy and network</strong> lists what the app does on the network. <strong>No network calls by the app</strong> there also stops update checks and the ECB rate.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="related-pages">Related pages</h2><a class="sl-anchor-link" href="#related-pages"><span aria-hidden="true" class="sl-anchor-icon"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.link" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Related pages”</span></a></div>
+<div class="card-grid astro-7qmvx3iy"><div class="sl-link-card astro-zaaezwya"><span class="sl-flex stack astro-zaaezwya"><a href="/agent/themes/" class="astro-zaaezwya"><span class="title astro-zaaezwya">Themes</span></a><span class="description astro-zaaezwya">Day, night and high contrast, and themes from VS Code and Open VSX.</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.333em;"><svg class="sk-icon icon rtl:flip astro-zaaezwya" viewBox="0 0 24 24" focusable="false" data-icon="arrow.right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></div><div class="sl-link-card astro-zaaezwya"><span class="sl-flex stack astro-zaaezwya"><a href="/agent/accessibility/" class="astro-zaaezwya"><span class="title astro-zaaezwya">Accessibility</span></a><span class="description astro-zaaezwya">Text size, contrast, motion and focus options.</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.333em;"><svg class="sk-icon icon rtl:flip astro-zaaezwya" viewBox="0 0 24 24" focusable="false" data-icon="arrow.right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></div><div class="sl-link-card astro-zaaezwya"><span class="sl-flex stack astro-zaaezwya"><a href="/agent/cli/" class="astro-zaaezwya"><span class="title astro-zaaezwya">The skribly command</span></a><span class="description astro-zaaezwya">Control the app from a terminal.</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.333em;"><svg class="sk-icon icon rtl:flip astro-zaaezwya" viewBox="0 0 24 24" focusable="false" data-icon="arrow.right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></div><div class="sl-link-card astro-zaaezwya"><span class="sl-flex stack astro-zaaezwya"><a href="/agent/troubleshooting/" class="astro-zaaezwya"><span class="title astro-zaaezwya">Troubleshooting</span></a><span class="description astro-zaaezwya">Fixes for the common problems.</span></span><span class="sl-kit-icon" style="--sl-icon-size:1.333em;"><svg class="sk-icon icon rtl:flip astro-zaaezwya" viewBox="0 0 24 24" focusable="false" data-icon="arrow.right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></div></div></div><div class="sk-docs-pager print:hidden astro-jo6i4kqk"><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/agent/documents/" rel="prev" class="astro-b5raizh3"><span class="sl-kit-icon" style="--sl-icon-size:1.5rem;"><svg class="sk-icon astro-b5raizh3" viewBox="0 0 24 24" focusable="false" data-icon="arrow.left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></span><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Documents</span></span></a><a href="/agent/themes/" rel="next" class="astro-b5raizh3"><span class="sl-kit-icon" style="--sl-icon-size:1.5rem;"><svg class="sk-icon astro-b5raizh3" viewBox="0 0 24 24" focusable="false" data-icon="arrow.right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Appearance and themes</span></span></a></div></div></main><aside class="right-sidebar-container print:hidden"><div class="right-sidebar"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<span class="sl-kit-icon" style="--sl-icon-size:1rem;"><svg class="sk-icon caret astro-66cqc7ze" viewBox="0 0 24 24" focusable="false" data-icon="chevron.right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#open-the-view" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Open the view</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-sections" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The sections</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#how-to-change-a-setting" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">How to change a setting</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#appearance-and-tour" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Appearance and tour</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#layout-and-shortcuts" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Layout and shortcuts</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#task-trackers" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Task trackers</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#git-accounts" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Git accounts</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#agents" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Agents</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#cost" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Cost</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#subscription-limits-in-the-title-bar" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Subscription limits in the title bar</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#projects" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Projects</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#sessions-and-control" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Sessions and control</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#editor-and-notifications" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Editor and notifications</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#skills-repository" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Skills repository</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#language-and-translation" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Language and translation</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#browser-for-agents" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Browser for agents</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#command-guard" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Command guard</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#privacy-and-network" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Privacy and network</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#updates" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Updates</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#experimental" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Experimental</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#import-and-export" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Import and export</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#extensions" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Extensions</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#about-and-authors" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">About and authors</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#data-directory" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Data directory</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#tips" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Tips</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#related-pages" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Related pages</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#open-the-view" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Open the view</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-sections" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The sections</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#how-to-change-a-setting" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">How to change a setting</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#appearance-and-tour" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Appearance and tour</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#layout-and-shortcuts" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Layout and shortcuts</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#task-trackers" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Task trackers</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#git-accounts" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Git accounts</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#agents" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Agents</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#cost" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Cost</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#subscription-limits-in-the-title-bar" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Subscription limits in the title bar</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#projects" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Projects</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#sessions-and-control" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Sessions and control</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#editor-and-notifications" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Editor and notifications</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#skills-repository" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Skills repository</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#language-and-translation" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Language and translation</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#browser-for-agents" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Browser for agents</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#command-guard" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Command guard</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#privacy-and-network" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Privacy and network</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#updates" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Updates</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#experimental" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Experimental</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#import-and-export" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Import and export</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#extensions" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Extensions</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#about-and-authors" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">About and authors</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#data-directory" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Data directory</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#tips" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Tips</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#related-pages" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Related pages</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><footer class="sk-site-footer sk-product--docs"><div class="sk-container sk-container--wide"><section aria-labelledby="sk-footer-newsletter-title" class="sk-band sk-band--sunken sk-pattern sk-pattern--ruled sk-product--newsletter sk-newsletter-signup sk-newsletter-signup--footer"><div class="sk-newsletter-signup__text"><svg class="sk-logo sk-logo--newsletter" viewBox="0 0 64 64" width="2.5rem" height="2.5rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-newsletter)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.2 19.6h7.6v6.8h-7.6zM40.6 20.2l3.4 2.8 3.4-2.8" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-newsletter)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-newsletter)" opacity="0.55"/></svg><h2 class="sk-newsletter-signup__title" id="sk-footer-newsletter-title">Get the newsletter by e-mail</h2><p class="sk-newsletter-signup__lead">A daily AI digest and a weekly issue checked by a person, with a source under every item.</p></div><form class="sk-newsletter-signup__form" method="get" action="https://newsletter.skribly.pl/#signup" aria-labelledby="sk-footer-newsletter-title"><label class="sk-label" for="sk-footer-newsletter-email">E-mail address</label><div class="sk-newsletter-signup__row"><input class="sk-input sk-newsletter-signup__input" type="email" id="sk-footer-newsletter-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required aria-describedby="sk-footer-newsletter-hint"><button class="sk-button" type="submit">Subscribe</button></div><p class="sk-hint"><span id="sk-footer-newsletter-hint">You confirm the topics and your consent on the newsletter site.</span> <a href="https://newsletter.skribly.pl/privacy/">Newsletter privacy</a></p></form></section><div class="sk-site-footer__grid"><div class="sk-site-footer__brand"><a href="https://docs.skribly.pl/" aria-label="Skribly Docs, home page"><svg class="sk-logo sk-logo--docs" viewBox="0 0 64 64" width="2.25rem" height="2.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-docs)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 19h7.2M40.4 23h7.2M40.4 27h4.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-docs)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-docs)" opacity="0.55"/></svg><strong>Skribly Docs</strong></a><p>Guides and reference</p></div><nav aria-labelledby="sk-footer-products-docs"><h2 id="sk-footer-products-docs">Ecosystem</h2><ul><li><a href="https://skribly.pl/"><svg class="sk-logo sk-logo--skribly" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-accent)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-accent)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-accent)" opacity="0.55"/></svg>Skribly</a></li><li><a href="https://agent.skribly.pl/"><svg class="sk-logo sk-logo--agent" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-agent)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.6 19.4l3.6 3.6-3.6 3.6M45.6 28.4h2.6" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-agent)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-agent)" opacity="0.55"/></svg>Agent</a></li><li><a href="https://skills.skribly.pl/"><svg class="sk-logo sk-logo--skills" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-skills)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M44 18.6v8.8M39.6 23h8.8" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-skills)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-skills)" opacity="0.55"/></svg>agent-skills</a></li><li><a href="https://skribly.pl/docs/cli-and-mcp/"><svg class="sk-icon sk-icon--duo sk-site-footer__icon" viewBox="0 0 24 24" focusable="false" data-icon="code.terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg>MCP</a></li><li><a href="https://skribly.pl/apps/skribly-tracker/"><svg class="sk-logo sk-logo--tracker" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-tracker)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 23.6l2.8 2.8 4.8-5.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-tracker)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-tracker)" opacity="0.55"/></svg>Tracker</a></li><li><a href="https://hub.skribly.pl/"><svg class="sk-logo sk-logo--hub" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-hub)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 22.6l3.6-3.6 3.6 3.6v4.8h-7.2z" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-hub)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-hub)" opacity="0.55"/></svg>Hub</a></li><li><a href="https://id.skribly.pl/"><svg class="sk-logo sk-logo--id" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-id)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M44 20.2h.01M40.8 27.2l1.4-2.6h3.6l1.4 2.6" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-id)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-id)" opacity="0.55"/></svg>Skribly ID</a></li><li><a href="https://api.skribly.pl/"><svg class="sk-logo sk-logo--api" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-api)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 20.6h7.2M45.6 18.6l2 2-2 2M47.6 25.4h-7.2M42.4 23.4l-2 2 2 2" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-api)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-api)" opacity="0.55"/></svg>API</a></li><li><a href="https://docs.skribly.pl/" aria-current="true"><svg class="sk-logo sk-logo--docs" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-docs)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 19h7.2M40.4 23h7.2M40.4 27h4.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-docs)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-docs)" opacity="0.55"/></svg>Docs</a></li><li><a href="https://docs.skribly.pl/core/"><svg class="sk-logo sk-logo--core" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-core)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M42 19h-1.8v8h1.8M46 19h1.8v8h-1.8" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-core)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-core)" opacity="0.55"/></svg>Core</a></li><li><a href="https://ui.skribly.pl/"><svg class="sk-logo sk-logo--ui" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-ui)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M41.2 19.6h.01M46.8 19.6h.01M41.2 25.4h.01M46.8 25.4h.01" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-ui)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-ui)" opacity="0.55"/></svg>UI</a></li></ul></nav><nav aria-labelledby="sk-footer-channels-docs"><h2 id="sk-footer-channels-docs">Stay up to date</h2><ul><li><a href="https://newsletter.skribly.pl/"><svg class="sk-logo sk-logo--newsletter" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-newsletter)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.2 19.6h7.6v6.8h-7.6zM40.6 20.2l3.4 2.8 3.4-2.8" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-newsletter)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-newsletter)" opacity="0.55"/></svg>Newsletter</a></li></ul></nav><nav aria-labelledby="sk-footer-around-docs"><h2 id="sk-footer-around-docs">Around Skribly</h2><ul><li><a href="https://status.skribly.pl/"><svg class="sk-logo sk-logo--status" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-status)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M39.6 23.6h2.2l1.4-3.6 2.4 6.8 1.4-3.2h1.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-status)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-status)" opacity="0.55"/></svg>Status</a></li><li><a href="https://trust.skribly.pl/"><svg class="sk-logo sk-logo--trust" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-trust)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M41.8 22.6v-3h4.4v3M40.8 24.2h6.4v2.8h-6.4z" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-trust)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-trust)" opacity="0.55"/></svg>Trust</a></li><li><a href="https://tools.skribly.pl/"><svg class="sk-logo sk-logo--tools" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-tools)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.8 27.2L46 22M43.8 19.8l4.4 4.4" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-tools)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-tools)" opacity="0.55"/></svg>Tools</a></li><li><a href="https://projects.skribly.pl/"><svg class="sk-logo sk-logo--projects" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-projects)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 21.8h4.8v4.8h-4.8zM43 21.8v-2.6h4.8v4.8h-2.6" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-projects)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-projects)" opacity="0.55"/></svg>Projects</a></li><li><a href="https://dc.skribly.pl/"><svg class="sk-icon sk-icon--duo sk-site-footer__icon" viewBox="0 0 24 24" focusable="false" data-icon="content.comment" aria-hidden="true"><g class="sk-icon__fill"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></g><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>Discord</a></li></ul></nav><nav aria-labelledby="sk-footer-soon-docs"><h2 id="sk-footer-soon-docs">Coming soon</h2><ul><li><a href="https://feedback.skribly.pl/"><svg class="sk-logo sk-logo--feedback" viewBox="0 0 64 64" width="1.25rem" height="1.25rem" focusable="false" aria-hidden="true"><rect x="13" y="13" width="20" height="20" rx="2.5" fill="var(--sk-tool-feedback)"/><rect x="37" y="13" width="14" height="20" rx="2" fill="currentColor"/><path d="M40.4 19.2h7.2v5.6h-3.2l-2.6 2.6v-2.6h-1.4z" fill="none" stroke="var(--sk-bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="37" width="38" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="48" width="19" height="6" rx="2" fill="currentColor"/><circle cx="38.5" cy="51" r="3" fill="var(--sk-tool-feedback)"/><circle cx="47.5" cy="51" r="3" fill="var(--sk-tool-feedback)" opacity="0.55"/></svg>Feedback <span class="sk-site-footer__soon">Soon</span></a></li></ul></nav><nav aria-labelledby="sk-footer-docs-0"><h2 id="sk-footer-docs-0">Documentation</h2><ul><li><a href="/getting-started/">Getting started</a></li><li><a href="/overview/architecture/">How the pieces fit</a></li><li><a href="/tracker/rest-api/">Tracker REST API</a></li><li><a href="/changelog/">Changelog</a></li></ul></nav><nav aria-labelledby="sk-footer-docs-1"><h2 id="sk-footer-docs-1">Project</h2><ul><li><a href="/security/">Security</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/authors/">Authors</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav></div><div class="sk-site-footer__bottom"><div class="sk-support" role="group" aria-labelledby="sk-support-footer-lead"><p class="sk-support__lead" id="sk-support-footer-lead">Like Skribly? Support development</p><ul class="sk-support__choices"><li><a class="sk-support__choice" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg class="sk-icon sk-support__icon sk-support__heart" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><g class="sk-icon__fill"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></g><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg><span>GitHub Sponsors</span><span class="sk-visually-hidden">(opens in a new tab)</span></a></li><li><a class="sk-support__choice" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg class="sk-icon sk-support__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg><span>Buy Coffee</span><span class="sk-visually-hidden">(opens in a new tab)</span></a></li></ul></div><p>© 2026 Skribly</p><p>Built to WCAG 2.2 AA as a target. <a href="/accessibility/">Accessibility</a></p><p><a href="/licenses/">Licences</a></p><p><a href="https://trust.skribly.pl/privacy/">Privacy</a></p><p><a href="/security/">Security</a></p></div></div></footer><section class="sk-a11y" id="sk-a11y-panel" aria-labelledby="sk-a11y-title" hidden data-sk-a11y-panel><div class="sk-a11y__head"><h2 class="sk-a11y__title" id="sk-a11y-title" tabindex="-1" data-sk-a11y-title>Accessibility</h2><button class="sk-icon-button" type="button" data-sk-a11y-close aria-label="Close accessibility settings"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.close" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><p class="sk-a11y__note">These settings stay on this device and apply on every Skribly site.</p><p class="sk-a11y__label" id="sk-a11y-size-label">Text size</p><div class="sk-a11y__size" role="group" aria-labelledby="sk-a11y-size-label"><button class="sk-a11y__step" type="button" data-sk-a11y-step="-1" aria-label="Smaller text">A−</button><output class="sk-a11y__value" data-sk-a11y-size aria-live="polite">100%</output><button class="sk-a11y__step" type="button" data-sk-a11y-step="1" aria-label="Larger text">A+</button></div><p class="sk-a11y__label" id="sk-a11y-display">Display</p><div class="sk-a11y__grid" role="group" aria-labelledby="sk-a11y-display"><button class="sk-a11y__option" type="button" data-sk-a11y-option="grayscale" aria-pressed="false">Grayscale</button><button class="sk-a11y__option" type="button" data-sk-a11y-option="contrast" aria-pressed="false">High contrast</button><button class="sk-a11y__option" type="button" data-sk-a11y-option="invert" aria-pressed="false">Inverted colours</button><button class="sk-a11y__option" type="button" data-sk-a11y-option="light" aria-pressed="false">Light background</button></div><p class="sk-a11y__label" id="sk-a11y-reading">Reading</p><div class="sk-a11y__grid" role="group" aria-labelledby="sk-a11y-reading"><button class="sk-a11y__option" type="button" data-sk-a11y-option="links" aria-pressed="false">Underline links</button><button class="sk-a11y__option" type="button" data-sk-a11y-option="font" aria-pressed="false">Readable font</button><button class="sk-a11y__option" type="button" data-sk-a11y-option="motion" aria-pressed="false">Stop animations</button><button class="sk-a11y__option" type="button" data-sk-a11y-option="focus" aria-pressed="false">Strong focus</button></div><button class="sk-a11y__reset" type="button" data-sk-a11y-reset>Reset all settings</button></section><script type="module" src="/_astro/AccessibilityPanel.astro_astro_type_script_index_0_lang.DAffvX0i.js"></script><script type="module" src="/_astro/SwipeRows.astro_astro_type_script_index_0_lang.DblShSsb.js"></script><script type="module" src="/_astro/TableScroll.astro_astro_type_script_index_0_lang.CyQ4s-OM.js"></script><dialog class="sk-search" id="sk-search" aria-labelledby="sk-search-title" data-sk-search data-pagefind="/pagefind/pagefind.js" data-search-loading="Searching…" data-search-empty="Nothing found. Try another word." data-search-offline="Search works on the published site, after the build has made its index." data-search-one="result" data-search-few="results" data-search-many="results"><h2 class="sk-visually-hidden" id="sk-search-title">Search this site</h2><div class="sk-search__head"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.search" aria-hidden="true"><g class="sk-icon__fill"><circle cx="11" cy="11" r="8"></circle></g><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input class="sk-search__input" type="search" data-sk-search-input aria-label="Search this site" aria-describedby="sk-search-hint" placeholder="Search pages and sections" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="sk-icon-button" type="button" data-sk-search-close aria-label="Close"><svg class="sk-icon" viewBox="0 0 24 24" focusable="false" data-icon="action.close" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="sk-search__body"><p class="sk-search__status" role="status" data-sk-search-status></p><ul class="sk-search__list" aria-label="Search results" data-sk-search-results></ul></div><p class="sk-search__foot" id="sk-search-hint">Arrows move through the results, Enter opens one, Esc closes. <kbd class="sk-kbd">Ctrl K</kbd> <kbd class="sk-kbd">/</kbd></p></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.eZX1WEcD.js"></script><script type="module" src="/_astro/PageFrame.astro_astro_type_script_index_0_lang.CQ2Yd_M_.js"></script></body></html>

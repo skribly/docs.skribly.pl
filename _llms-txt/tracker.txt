@@ -1,0 +1,379 @@
+<SYSTEM>Tracker: Skribly Tracker, the issue tracker with a REST API for agents</SYSTEM>
+
+# Skribly Tracker
+
+> The issue tracker of the Skribly ecosystem - workspaces, projects, issues, workflows, roles, boards, comments and time logs, with a REST API designed for coding agents.
+
+**Skribly Tracker** plans the work that the rest of Skribly carries out: projects, issues with keys like `AGENT-12`, Kanban boards, comments and time logs. It runs in the browser, and its REST API is designed for coding agents as much as for people. ![The Kanban board of a sample project with four columns: To do, In progress, Review and Done](/_astro/tracker-board.ByjEJGOM_Z1Ji1yG.webp) ## Concepts [Section titled “Concepts”](#concepts) | Concept | What it is | | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | **Workspace** | The top level that holds projects and people. Each organisation has its own, and no request, job or row reaches another organisation’s data | | **Project** | A set of issues with a short key such as `AGENT` or `WEB`, its own workflow, labels and members | | **Issue** | A unit of work with a key made of the project key and a number, like `AGENT-12`. It has a type, status, priority, labels, assignee, reporter, estimate, due date, parent and subtasks. | | **Issue type** | `task`, `bug` or `feature` | | **Priority** | `lowest`, `low`, `medium`, `high` or `urgent` | | **Status** | A column of the project’s workflow. *To do, In progress, Review, Done* by default. | | **Status category** | Each status belongs to `todo`, `in_progress` or `done`. “Open” means not done. | | **Comment** | Markdown text on an issue | | **Time entry** | Hours logged on an issue with a date, a comment and an activity: `development`, `review`, `testing`, `design`, `meeting` or `other` | | **Watcher** | A person who follows an issue without being assigned | | **Attachment** | A file on an issue, up to 10 MB by default | | **Activity log** | Every change to an issue, with who made it and when | ## Workflow [Section titled “Workflow”](#workflow) Each project has its own workflow in **Project → Settings → Workflow**. Admins can rename, reorder, add and delete statuses, and give each one a category; a status that issues still use, or the last one, cannot be deleted. Any status of the issue’s project can be set; there are no fixed transitions. ## Roles [Section titled “Roles”](#roles) | Role | What it can do | | ---------- | ------------------------------------------------------------------------- | | **Admin** | Everything, plus projects, workflows, people and webhooks | | **Member** | Create and work on issues: edit, comment, assign, change status, log time | | **Viewer** | Read only | API tokens act with their owner’s role, and can be made read-only on top of it. See [Personal access tokens](/tracker/tokens/). ## Views [Section titled “Views”](#views) | View | What it shows | | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | **Dashboard** | Your open issues, watched issues, recent activity and the projects as cards | | **Board** | A Kanban board of the project’s workflow. Cards move between and within columns by pointer or by keyboard, and each move is announced to screen readers. Viewers cannot move cards. | | **List** | All issues or a project’s issues, with filters (text, status, assignee, type), sorting and pages, shared with the API | | **Issue** | Markdown description, subtasks, details, comments, time log, attachments and history, which opens on the newest changes. Watch, change the status or assign yourself from here. | | **Search** | An issue key opens the issue; words search the titles and descriptions | | **Profile and API tokens** | Your name and language, your password and your [personal access tokens](/tracker/tokens/) | | **Preferences** | The language, the theme (light, dark, high contrast or the system’s) and the accessibility settings: text size, reduced motion, a stronger focus outline and underlined links | | **Project settings** | Admins only: the project’s details, archiving, the workflow and the labels | | **Administration** | Admins only: people and their roles, and [webhooks](/tracker/webhooks/) | The interface is in Polish and English, and the theme follows the system until you choose one in **Preferences**. WCAG 2.2 AA is the target. ## Navigation [Section titled “Navigation”](#navigation) The signed-in pages share one sidebar, a narrow rail on the left: * **Home** opens the dashboard. * **Content** opens a panel with my issues, all issues, the search, all projects and the first six active projects. A project opens its board, list and, for admins, settings in a flyout to the side. * **Settings** opens a panel with the profile and API tokens, the preferences and, for admins, the administration. * The Tracker mark at the top of the rail leads to the dashboard, and the account menu at its bottom holds the profile, the preferences, the administration and **Sign out**. A section’s panel floats over the page, or stays open beside it with the pin. On a phone the menu button of the top bar opens the same sections as a drawer whose levels slide in as screens. The top bar holds the search, which opens the command palette, and **Create** for a new issue (not for viewers). Press `Ctrl`+`K` (`⌘`+`K` on a Mac) anywhere to open the palette: it goes to any page, to the board of each active project, starts a new issue or project, and signs you out. ## Demo data and logins [Section titled “Demo data and logins”](#demo-data-and-logins) A local install fills an empty database with demo data: two organisations, each in its own workspace, with made-up people, projects, issues in every status category, comments and logged time. | Login | Role | Organisation | | ------------------------- | ------ | -------------------- | | `admin@demo.skribly.test` | Admin | Skribly, in English | | `anna@demo.skribly.test` | Member | Skribly | | `guest@demo.skribly.test` | Viewer | Skribly | | `ewa@demo.skribly.test` | Admin | Pracownia, in Polish | | `olga@demo.skribly.test` | Viewer | Pracownia | Skribly has three more members, one of them the account of Skribly Agent, and three projects of the ecosystem, among them `AGENT` and `TRACKER`. Pracownia has a member and one project, `WWW`, its website. Every demo person has the same password: `TRACKER_ADMIN_PASSWORD` when it is set, otherwise the public development password, so never expose a demo install to the internet. Each login sees only its own organisation. The demo data is never written when `APP_ENV` is `production`. See [Self-hosting](/tracker/self-hosting/). ## Connect the other tools [Section titled “Connect the other tools”](#connect-the-other-tools) ### Skribly Agent [Section titled “Skribly Agent”](#skribly-agent) Skribly Tracker is the default tracker of Skribly Agent. Add a Skribly Tracker account with the address and a read-write token. Tasks assigned to you appear in the app, which can comment, change status, assign and log time. See [Personal access tokens](/tracker/tokens/). ### agent-skills [Section titled “agent-skills”](#agent-skills) The `task` skill reads this tracker like any other. Put the address and token in `~/.config/agent-skills/credentials.env`: 
+```bash
+SKRIBLY_TRACKER_URL=http://localhost:8100
+SKRIBLY_TRACKER_TOKEN=...
+```
+ Then run `agent-skills tasks check`, and `/task AGENT-12` in your agent. See [Trackers](/skills/trackers/#skribly-tracker). ## Built for agents [Section titled “Built for agents”](#built-for-agents) * The REST API maps one call to one method of Skribly Agent’s tracker client, and to the agent-skills `task` skill. See the [mapping](/tracker/rest-api/#skribly-agent-mapping). * Issue keys are case-insensitive and a leading `#` is ignored, so an agent can paste what it reads. * Descriptions and comments are Markdown, returned exactly as written. * `updated_since` lets a client poll for changes cheaply. * Signed [webhooks](/tracker/webhooks/) tell any service when issues change. ## Read next [Section titled “Read next”](#read-next) * [Self-hosting with Docker](/tracker/self-hosting/) * [Configuration](/tracker/configuration/) * [Personal access tokens](/tracker/tokens/) * [REST API guide](/tracker/rest-api/) and the generated [API reference](/tracker/api/) * [Webhooks and signing](/tracker/webhooks/)
+
+# Configuration
+
+> The environment variables that configure Skribly Tracker - application, databases, sign-in, sessions, the Tracker's own limits, and the extra variables of the Docker Compose stack.
+
+Skribly Tracker reads its settings from the environment. A `.env` file in the folder it starts from is optional: values from the real environment win over it. Start from `.env.example`. The Docker image holds no `.env` file, so Docker Compose passes every variable to the containers itself. A value that is missing or invalid stops the start with a message that names the variable. The defaults below are what the app uses when a variable is not set; `.env.example` sets a few of them differently for a local machine, and says so in the last column. ## Tracker [Section titled “Tracker”](#tracker) | Variable | Default | What it does | | ------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | | `PORT` | `8100` | Port the app listens on. Docker Compose publishes it on `127.0.0.1` only, named `TRACKER_PORT` there | | `TRACKER_ADMIN_PASSWORD` | empty | Password of every demo login, such as `admin@demo.skribly.test` (see [Demo data and logins](/tracker/#demo-data-and-logins)). Without it, they use the public development password. The demo data is never seeded when `APP_ENV` is `production` | | `TRACKER_MAX_UPLOAD_KB` | `10240` | Largest attachment, in kilobytes | | `TRACKER_WEBHOOK_TIMEOUT` | `5` | Seconds a webhook delivery may take before it is abandoned | | `TRACKER_WEBHOOK_ALLOW_PRIVATE` | `false` | Lets webhooks reach private and local addresses, for development only. The Tracker refuses to start with it set when `APP_ENV` is `production` | | `TRACKER_STORAGE_PATH` | `storage/app/private` | Folder for uploaded attachments. Docker Compose keeps it in the `app-storage` volume | | `TRACKER_VERSION` | `0.1.0` | Version shown in the interface and in the webhook `User-Agent` | ## Application [Section titled “Application”](#application) | Variable | Default | What it does | | --------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | `APP_NAME` | `Skribly` | Name in the interface and in e-mails; `.env.example` sets `Skribly Tracker` | | `APP_ENV` | `production` | `production` for a real install, `local` for development; `.env.example` sets `local`. Production turns off the local sign-in and the demo data and requires the Skribly ID variables below | | `APP_DEBUG` | `false` | Leave it `false` in production | | `APP_URL` | `http://localhost` | Public address; used in issue and attachment URLs in the API. Without a trailing slash. On an `https` address in production, session cookies are always `Secure` | | `APP_TIMEZONE` | `UTC` | Time zone of timestamps in the API and webhooks; `.env.example` sets `Europe/Warsaw` | | `APP_LOCALE` | `en` | Default interface language, `en` or `pl`; people choose their own on the profile page | | `APP_FALLBACK_LOCALE` | `en` | Language used when a translation is missing | | `LOG_LEVEL` | `debug` | One of `trace`, `debug`, `info`, `warn`, `error` or `fatal`; `.env.example` sets `info`. Use `info` or higher in production | | `TRUSTED_PROXY_HOPS` | `0` | How many reverse proxies in front of the app may name the visitor in `X-Forwarded-For`, from 0 to 5. Use `1` behind nginx, or every visitor looks like the proxy | ## Databases [Section titled “Databases”](#databases) | Variable | Default | What it does | | ------------------------ | -------------- | ------------------------------------------------------------------------------- | | `DATABASE_URL` | none, required | PostgreSQL connection URL of the app. On a server it is the `tracker_app` login | | `DATABASE_SYSTEM_URL` | `DATABASE_URL` | URL of the `tracker_system` login, used by the background worker (pg-boss) | | `DATABASE_MIGRATION_URL` | `DATABASE_URL` | URL of the `tracker_owner` login, used only to run migrations | Locally the three can be the same superuser URL: requests still run as a restricted database role under row-level security. On a server give each its own login; see [Self-hosting](/tracker/self-hosting/). ## Sign-in and sessions [Section titled “Sign-in and sessions”](#sign-in-and-sessions) | Variable | Default | What it does | | -------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | `TRACKER_ID_ISSUER` | none | Address of Skribly ID, `https://id.skribly.pl`; plain `http` only on a loopback address | | `TRACKER_ID_CLIENT_ID` | `tracker` | The client id the Tracker is registered under in Skribly ID | | `TRACKER_ID_CLIENT_SECRET` | none | The client secret registered in Skribly ID, at least 32 characters. Set it together with the issuer, or neither | | `TRACKER_ID_API_URL` | the issuer | Where Skribly ID’s token check (`GET /api/v1/tokens/current`) answers when the Tracker checks an installation token of Skribly ID. Empty means the issuer’s origin, which serves both | | `TRACKER_ID_TOKEN_CHECK_SECONDS` | `60` | How long, from 0 to 60 seconds, a live answer of that token check is kept, so an installation token revoked at Skribly ID is refused at most that long after. `0` checks every request | | `TRACKER_MCP_GATEWAY_CLIENT_ID` | `mcp-gateway` | The client id of the MCP gateway at Skribly ID. `/mcp` accepts a Skribly ID token only when Skribly ID exchanged it for this client | | `TRACKER_LOCAL_SIGN_IN` | on outside production | The Tracker’s own e-mail and password sign-in. Refused in production, where people sign in through Skribly ID, and the issuer and the secret are required | | `SESSION_LIFETIME` | `120` | Minutes until a browser session expires | | `SESSION_SECURE_COOKIE` | `false` | Marks session cookies `Secure`. Set it to `true` behind HTTPS | ## The model for suggested summaries [Section titled “The model for suggested summaries”](#the-model-for-suggested-summaries) The suggested summary of an issue ([REST API guide](/tracker/rest-api/#suggested-summary)) calls a model through the `AI_*` variables of `@skribly/core` ([Local models](/core/local-models/)). Without a base URL the feature is hidden. | Variable | Default | What it does | | -------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | `AI_BASE_URL` | unset | The OpenAI-compatible endpoint, http or https, usually ending in `/v1`. Unset means no model. A host outside this machine and its private network stops the start unless `AI_ALLOW_REMOTE=true` | | `AI_MODEL` | unset | The chat model that writes the summary | | `AI_EMBEDDING_MODEL` | `AI_MODEL` | The model of embeddings; the Tracker does not call it for the summary | | `AI_API_KEY` | unset | A secret sent as `Authorization: Bearer`, never logged; local servers need none | | `AI_ALLOW_REMOTE` | `false` | Only `true` or `false`. `true` allows a remote endpoint, over https only, and issue text leaves this machine and its private network | | `AI_LOCAL_HOSTS` | empty | Comma-separated host names you declare local, such as a Compose service `ollama` | | `AI_MAX_CONCURRENT` | `2` | Model calls of the whole process at once, from 1 to 99; each organisation also gets one at a time | | `AI_ENABLED` | `false` | The `ai.enabled` switch of the whole app. The summary needs both a base URL and `true` | ## Docker Compose [Section titled “Docker Compose”](#docker-compose) The Compose file reads a few more variables. Set them in your shell or in `.env`. | Variable | Default | What it does | | ------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------- | | `POSTGRES_PASSWORD` | none, required | Password of the database container. The container refuses to start without it | | `POSTGRES_USER` | `postgres` | Database user of the local stack | | `POSTGRES_DB` | `skribly_tracker` | Database name. It is read only when the volume is created, so an install that already holds data keeps its name | | `TRACKER_DB_PORT` | `5432` | Host port of the database, published on `127.0.0.1` only | | `TRACKER_IMAGE` | `skribly-tracker:latest` | Image of the production services | | `BACKUP_DIR` | `./.data/backups` | Folder that is mounted as `/backups` in the database container | ## Clients [Section titled “Clients”](#clients) Clients of the Tracker read two variables of their own. Skribly Agent passes them to every agent session, and agent-skills reads them from the environment or its credentials file: | Variable | Example | | ----------------------- | ------------------------------------------- | | `SKRIBLY_TRACKER_URL` | `http://localhost:8100` | | `SKRIBLY_TRACKER_TOKEN` | A [personal access token](/tracker/tokens/) | ## Read next [Section titled “Read next”](#read-next) * [Self-hosting with Docker](/tracker/self-hosting/) * [Personal access tokens](/tracker/tokens/) * [REST API guide](/tracker/rest-api/)
+
+# API and webhook limits
+
+> Rate limits, payload size limits, pagination caps, and webhook delivery limits enforced by Skribly Tracker.
+
+Every rate limit and size limit in Skribly Tracker is identical for every organisation and does not vary by account. Each row matches `src/api/limits.ts` in the Tracker repository. | Limit | Value | Enforced by | | --------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | | Requests | 240 a minute per person, across all their tokens and the MCP tools; 429 | `API_LIMIT_PER_MINUTE`, `src/api/guard.ts` and `src/api/tool.ts` | | Password change | 10 attempts a minute per person; 429 | `PASSWORD_ATTEMPTS_PER_MINUTE`, the access module | | Sign-in | 10 attempts a minute per e-mail address and client address; 429 | `LOGIN_LIMIT_PER_MINUTE`, `src/server/web.ts` | | Password confirmation | 10 attempts a minute per person; 429 | `CONFIRM_LIMIT_PER_MINUTE`, `src/server/web.ts` | | Request body | 1 MB; 413 above it | `JSON_BODY_LIMIT`, `src/api/body-limit.ts` | | Upload body | 20 MB; 413 above it | `UPLOAD_BODY_LIMIT`, `src/api/body-limit.ts` | | Attachment file | 10 MB (`TRACKER_MAX_UPLOAD_KB`); 422 above it | Core tracker environment schema, the attachments module | | Page size (`per_page`) | 1 to 100, default 25; 422 outside | `MAX_PER_PAGE`, `DEFAULT_PER_PAGE` of core contracts | | Search results (`limit`) | 1 to 100, default 50; 422 outside | `DEFAULT_SEARCH_LIMIT` and `SearchQuerySchema` of core contracts | | `Idempotency-Key` | up to 255 characters, kept for 72 hours | `IDEMPOTENCY_KEY_MAX_LENGTH`, `IDEMPOTENCY_KEY_TTL_SECONDS` of core API | | Webhook request timeout | 5 seconds (`TRACKER_WEBHOOK_TIMEOUT`) | Core tracker environment schema | | Webhook delivery tries | 3 tries, 10 and then 60 seconds apart | `WEBHOOK_DELIVERY_POLICY` of core | | Webhook delivery log | the last 50 attempts per webhook | `DELIVERY_LOG_LIMIT`, the webhooks module | | Webhook secret key | 24 to 64 bytes for Standard Webhooks; new secrets have 32 | `STANDARD_WEBHOOK_SECRET_BYTES` of core, `standardSecretOf` | | Webhook timestamp tolerance | 5 minutes either way, checked by the receiver | `STANDARD_WEBHOOK_TOLERANCE_SECONDS` of core verifier | ## Read next [Section titled “Read next”](#read-next) * [REST API guide](/tracker/rest-api/) * [Webhooks and signing](/tracker/webhooks/) * [Configuration](/tracker/configuration/)
+
+# REST API guide
+
+> How to use the Skribly Tracker REST API v1 - authentication, conventions, the issue object, filters, curl examples for every common task, and the mapping to Skribly Agent's tracker client.
+
+The base URL is `http://localhost:8100/api/v1` on the Docker stack; every path below is relative to it. JSON in, JSON out. Every operation, parameter and schema is in the generated [API reference](/tracker/api/), built from the OpenAPI 3.1 description of the API. ## First requests [Section titled “First requests”](#first-requests) 1. Create a [personal access token](/tracker/tokens/). Choose **Read and write** if you will change issues. 2. Set the base URL and the token, and check them: `/me` returns the token’s owner and abilities. 
+   ```bash
+   export TRACKER=http://localhost:8100/api/v1
+   export TOKEN='1|…'
+   curl -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" "$TRACKER/me"
+   ```
+ 3. Find a project and what an issue in it can have: 
+   ```bash
+   curl -H "Authorization: Bearer $TOKEN" "$TRACKER/projects"
+   curl -H "Authorization: Bearer $TOKEN" "$TRACKER/projects/WEB/meta"
+   ```
+ 4. Create an issue; only `project` and `title` are required: 
+   ```bash
+   curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+     "$TRACKER/issues" -d '{"project": "WEB", "title": "Saved filters in the sidebar"}'
+   # 201 {"data": {"key": "WEB-9", …}}
+   ```
+ 5. Comment on the issue and close it: 
+   ```bash
+   curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+     "$TRACKER/issues/WEB-9/comments" -d '{"body": "Done in the sidebar."}'
+   curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+     "$TRACKER/issues/WEB-9/transitions" -d '{"status": "Done"}'
+   ```
+ The sections below cover every field and filter. ## Authentication [Section titled “Authentication”](#authentication) Create a personal access token in your profile and send it as a bearer token. A token acts with its owner’s role: viewers can only read, members and admins can change issues, and webhooks are for admins. Endpoints that change data also need the token’s `write` ability. ## Conventions [Section titled “Conventions”](#conventions) * **Issue keys** look like `WEB-12`. They are case-insensitive, a leading `#` is ignored, and the numeric `id` works too. * **Options** are objects `{ "id": "…", "name": "…" }`: `type` (`task`, `bug`, `feature`), `priority` (`lowest`, `low`, `medium`, `high`, `urgent`) and time `activity` (`development`, `review`, `testing`, `design`, `meeting`, `other`). Status ids are numbers, sent as strings in `transitions`; a status may also be given by name, like `"Review"`. * **Status category** is `todo`, `in_progress` or `done`. `status=open` means “not done”. * **Markdown**: `description` and comment `body` are Markdown, returned as written. The web interface renders them with raw HTML escaped. * **Dates**: ISO 8601 with an offset for timestamps; `YYYY-MM-DD` for `due_date` and the `date` of a time entry. A date you send must be ISO 8601 on a day that exists: free text, words such as `yesterday` and days such as `2026-02-30` get `422`. * **Pagination**: list endpoints return `data`, `links` and `meta { current_page, last_page, per_page, total }`. `per_page` is 1-100 (25 by default), `page` starts at 1. * **Rate limit**: 240 requests a minute per user, with `X-RateLimit-Limit` and `X-RateLimit-Remaining` on every answer and `Retry-After` on a `429`. * **Body size**: at most 1 MB, or 20 MB for an upload; a larger body gets `413`. An attachment itself is limited to 10 MB by default. * **Request id and caching**: every answer carries `X-Request-Id` (the short id you sent, or a new one) and `Cache-Control: private, no-store`. * **Safe retries**: the writes the web pages make (the profile, project settings, statuses, labels, board moves, watching, deleting a comment or a token, the test delivery of a webhook) take an `Idempotency-Key` header. A retry with the same key and body within 72 hours gets the first answer again and writes nothing; the same key with another body gets `422`, and `409` while the first request still runs. Other writes ignore the header. ## Errors [Section titled “Errors”](#errors) Errors are `application/problem+json` (RFC 9457), with `message` and, for validation, `errors` beside the standard members: 
+```json
+{
+  "type": "about:blank",
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "The title field is required.",
+  "message": "The title field is required.",
+  "errors": { "title": ["The title field is required."] }
+}
+```
+ | Status | Meaning | | ------ | ---------------------------------------------------------- | | `401` | No token, or a bad, revoked or expired one | | `403` | The owner’s role or the token’s ability does not allow it | | `404` | No such issue, project or resource | | `409` | A request with the same `Idempotency-Key` is still running | | `413` | The body is larger than 1 MB, or 20 MB for an upload | | `422` | Validation failed; `errors` names the fields | | `429` | More than 240 requests a minute | ## The issue object [Section titled “The issue object”](#the-issue-object) 
+```json
+{
+  "id": 13,
+  "key": "AGENT-1",
+  "number": 1,
+  "title": "Skribly Tracker as the default tracker",
+  "description": "Add a `skribly` TrackerClient…",
+  "type": { "id": "feature", "name": "Feature" },
+  "status": { "id": 6, "name": "In progress", "category": "in_progress" },
+  "priority": { "id": "urgent", "name": "Urgent" },
+  "labels": ["trackers"],
+  "assignee": { "id": 1, "name": "Ada Example", "email": "ada@example.com" },
+  "reporter": { "id": 1, "name": "Ada Example", "email": "ada@example.com" },
+  "project": { "id": 2, "key": "AGENT", "name": "Skribly Agent" },
+  "parent": null,
+  "subtasks": [{ "key": "AGENT-4", "title": "…", "status": "To do" }],
+  "estimate_hours": 8,
+  "spent_hours": 1.5,
+  "due_date": "2026-11-03",
+  "url": "http://localhost:8100/issues/AGENT-1",
+  "created_at": "2026-10-03T09:12:00+01:00",
+  "updated_at": "2026-10-29T20:10:36+01:00",
+  "closed_at": null,
+  "comments": [
+    { "id": 6, "author": { "id": 5, "name": "Skribly Agent" }, "body": "Started on the adapter.",
+      "created_at": "…", "updated_at": "…" }
+  ],
+  "attachments": [
+    { "id": 3, "name": "screen.png", "size": 48213, "type": "image/png",
+      "url": "http://localhost:8100/api/v1/attachments/3" }
+  ]
+}
+```
+ `comments` and `attachments` come only with `GET /issues/{key}`. `labels` are names. Attachment URLs need the same bearer token. ## Endpoints [Section titled “Endpoints”](#endpoints) | Method | Path | Purpose | | ------------ | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | | GET | `/me` | The token’s owner and abilities | | GET | `/users` | People an issue can be assigned to | | GET | `/projects` | Active projects with `open_issues` | | GET | `/projects/{key}` | A project with its statuses, labels, types and priorities | | GET | `/projects/{key}/meta` | What can be chosen when creating an issue | | GET | `/issues` | A filtered, paginated list | | POST | `/issues` | Create (write) | | GET | `/issues/{key}` | One issue with comments and attachments | | PATCH | `/issues/{key}` | Change some fields (write) | | DELETE | `/issues/{key}` | Delete (admin or reporter; write) | | GET | `/issues/{key}/transitions` | The statuses of its project, with `current` marked | | POST | `/issues/{key}/transitions` | Change the status (write) | | POST | `/issues/{key}/assign` | Assign or unassign (write) | | GET | `/issues/{key}/comments` | Comments, oldest first | | POST | `/issues/{key}/comments` | Add a Markdown comment (write) | | GET | `/issues/{key}/time-entries` | Logged time | | POST | `/issues/{key}/time-entries` | Log time (write) | | POST | `/issues/{key}/attachments` | Upload a file in the multipart field `file` (write) | | GET | `/attachments/{id}` | Download a file | | GET | `/time-activities` | Activities for time entries | | GET | `/search` | Text search; an exact key comes first | | GET, POST | `/webhooks` | List or add webhooks (admin; write) | | DELETE | `/webhooks/{id}` | Remove a webhook (admin; write) | | GET | `/issues/{key}/history` | Its changes, oldest first, paginated | | GET | `/issues/{key}/summary` | *In the next release.* A summary suggested by the organisation’s own model, never stored | | POST | `/issues/similar` | *In the next release.* Open issues that may be the same as a draft, found by the organisation’s own model, never stored | | POST | `/issues/{key}/move` | Move it on the board to a status and a place (write) | | POST, DELETE | `/issues/{key}/watch` | Watch it, or stop watching it (write) | | DELETE | `/comments/{id}` | Delete a comment (its author or an admin; write) | | GET | `/issue-types`, `/priorities` | The issue types, and the priorities with the default marked | | POST | `/projects` | Create a project with the default statuses (admin; write) | | PATCH | `/projects/{key}` | Change the name, description or repository (admin; write) | | POST | `/projects/{key}/archive` | Take a project off the project list (admin; write) | | POST | `/projects/{key}/restore` | Bring an archived project back (admin; write) | | GET | `/projects/{key}/members` | The people of a project with their roles | | GET | `/projects/{key}/statuses` | The statuses of a project in board order | | POST | `/projects/{key}/statuses` | Add a status at the end of the workflow (admin; write) | | PATCH | `/projects/{key}/statuses` | Rename, recategorise and reorder statuses in one call (admin; write) | | DELETE | `/projects/{key}/statuses/{id}` | Remove a status no issue uses (admin; write) | | GET | `/projects/{key}/labels` | The labels of a project | | POST | `/projects/{key}/labels` | Add a label (admin; write) | | DELETE | `/projects/{key}/labels/{id}` | Delete a label and take it off its issues (admin; write) | | PATCH | `/me` | Change your name or language (write) | | POST | `/me/password` | Change your password (write) | | GET, POST | `/me/tokens` | List your tokens, or create one (create: write) | | DELETE | `/me/tokens/{id}` | Revoke one of your tokens (write) | | POST | `/users` | Create a person (admin; write; a token without expiry) | | PATCH | `/users/{id}` | Change a person’s role (admin; write; a token without expiry) | | GET, PATCH | `/webhooks/{id}` | Show or change a webhook (admin; write) | | GET | `/webhooks/{id}/deliveries` | The delivery log of a webhook, newest first (admin) | | POST | `/webhooks/{id}/test` | Send a signed `ping` now (admin; write) | ## List and filter issues [Section titled “List and filter issues”](#list-and-filter-issues) 
+```bash
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/issues?assignee=me&status=open&sort=-updated&per_page=100"
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/issues?updated_since=2026-10-29T12:00:00Z&status=all"
+```
+ | Parameter | Values | | ---------------------- | ------------------------------------------------------------------------------------------------------------- | | `assignee` | `me`, `none`, a user id or an e-mail | | `reporter`, `watching` | `me` | | `status` | `open` (not done), `closed`, `all`, a status id or a name | | `project` | A key, or several separated by commas (`WEB,AGENT`) | | `type`, `priority` | An option id, or several separated by commas | | `label` | A label name | | `q` | Text in the title or description, or an exact key | | `updated_since` | An ISO 8601 timestamp, for polling | | `sort` | `-updated` (default), `updated`, `-created`, `created`, `-priority`, `priority`, `key`, `-key`, `due`, `-due` | | `per_page`, `page` | Pagination | ## Create an issue [Section titled “Create an issue”](#create-an-issue) 
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" "$TRACKER/issues" -d '{
+  "project": "WEB",
+  "title": "Saved filters in the sidebar",
+  "description": "Save the list filters under a name.\n\n- [ ] UI\n- [ ] API",
+  "type": "feature",
+  "priority": "medium",
+  "labels": ["ui"],
+  "assignee": "me",
+  "status": "To do",
+  "parent": "WEB-5",
+  "estimate_hours": 4,
+  "due_date": "2026-11-30"
+}'
+# 201 {"data": {"key": "WEB-9", …}}
+```
+ Only `project` and `title` are required. Unknown label names are created in the project. The new issue gets the next number of its project. ## Update an issue [Section titled “Update an issue”](#update-an-issue) 
+```bash
+curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/issues/WEB-9" -d '{"priority": "high", "labels": ["ui", "api"], "due_date": null}'
+```
+ It accepts the same fields as create, except `project`. Only the fields present change, and each change is written to the issue’s history. ## Change the status [Section titled “Change the status”](#change-the-status) 
+```bash
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/issues/WEB-3/transitions"
+# {"data":[{"id":"1","name":"To do","category":"todo","current":false},
+#          {"id":"2","name":"In progress","category":"in_progress","current":false},
+#          {"id":"3","name":"Review","category":"in_progress","current":true},
+#          {"id":"4","name":"Done","category":"done","current":false}]}
+
+
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/issues/WEB-3/transitions" -d '{"status": "Done"}'      # or {"status": "4"}
+```
+ ## History [Section titled “History”](#history) 
+```bash
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/issues/WEB-3/history?per_page=100"
+# {"data":[{"id":41,"action":"created","user":{"id":3,"name":"Anna"},"field":null,"from":null,"to":null,"detail":null,"created_at":"…"},
+#          {"id":42,"action":"status_changed","user":{"id":3,"name":"Anna"},"field":"status","from":"To do","to":"Review","detail":null,"created_at":"…"}],
+#  "links":{…},"meta":{"current_page":1,"last_page":1,"per_page":100,"total":2}}
+```
+ Every change, oldest first, in the same pages as the issue list. `action` is `created`, `status_changed`, `assigned`, `unassigned`, `field_changed`, `commented`, `time_logged` or `attached`. `field` names the changed field, `from` and `to` are text, and `detail` is the hours of logged time or the name of an attached file. `user` is `null` when the person was removed. ## Suggested summary [Section titled “Suggested summary”](#suggested-summary) 
+```bash
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/issues/WEB-3/summary"
+# {"data":{"summary":"The sign-in page forgets the chosen language after a failed password.",
+#          "open_questions":["Does the same happen on the Skribly ID sign-in?"],"model":"qwen3:4b","generated_by":"model"}}
+```
+ A summary of at most 280 characters and at most three open questions, written by the model the organisation runs itself, on the Tracker’s machine or its private network ([Local models](/core/local-models/)). The model reads the title, the description and the last five comments, cut to 12 000 characters, as data and not as instructions. Nothing is stored and `generated_by` is always `model`: it is a suggestion for a person to read and check. The Tracker’s operator switches it on with `AI_BASE_URL`, `AI_MODEL` and `AI_ENABLED=true`; issue text leaves that network only if the operator also sets `AI_ALLOW_REMOTE=true`. Without a model the call answers `404` and sends nothing; when the model does not answer, or answers outside the schema, it is `503` with the reason in `detail`. ## Duplicate hints [Section titled “Duplicate hints”](#duplicate-hints) 
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/issues/similar" -d '{"project": "WEB", "title": "Language lost after a wrong password", "description": null}'
+# {"data":{"issues":[{"id":3,"key":"WEB-3","title":"The sign-in page forgets the chosen language","status":"Review","similarity":0.86}],
+#          "model":"nomic-embed-text","generated_by":"model"}}
+```
+ At most three open issues of the same project whose stored vectors are at least 0.8 similar to the title and description of a draft, nearest first, found by the embedding model the organisation runs itself ([Local models](/core/local-models/)). It is a read sent by `POST`: the draft is never stored, nothing is merged or closed, a viewer may ask, and `Idempotency-Key` is not needed. `generated_by` is always `model`, and the new-issue form shows the same hints as “Maybe the same as” while a person types. The Tracker’s operator switches it on with `AI_BASE_URL`, `AI_EMBEDDING_MODEL` (else `AI_MODEL`; a model that answers 768 numbers) and `AI_ENABLED=true`. Without a model the call answers `404`; when the model does not answer, it is `503` with the error code. ## Assign [Section titled “Assign”](#assign) 
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/issues/WEB-3/assign" -d '{"assignee": "me"}'     # "me", a user id, an e-mail, or null to unassign
+```
+ ## Comment [Section titled “Comment”](#comment) 
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/issues/WEB-3/comments" -d '{"body": "## Done\n- LCP 1.6 s\n\n## How to check\n1. `npm run build`"}'
+```
+ ## Log time [Section titled “Log time”](#log-time) 
+```bash
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/time-activities"
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/issues/WEB-3/time-entries" -d '{"hours": 1.5, "comment": "Profiling", "date": "2026-10-29", "activity": "development"}'
+```
+ `hours` is required, more than 0 and at most 24. `date` defaults to today and `activity` to `development`. ## Attachments [Section titled “Attachments”](#attachments) 
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" -F "file=@screen.png" "$TRACKER/issues/WEB-3/attachments"
+curl -H "Authorization: Bearer $TOKEN" -o screen.png "$TRACKER/attachments/3"
+```
+ ## Search [Section titled “Search”](#search) 
+```bash
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/search?q=login&project=WEB&limit=20"
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/search?q=web-3"   # the exact key comes first
+```
+ Search covers all statuses; pass `status=open` to narrow it. ## Projects and create metadata [Section titled “Projects and create metadata”](#projects-and-create-metadata) 
+```bash
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/projects"
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/projects/WEB/meta"
+# {"data":{"types":[{"id":"task","name":"Task"},…],"priorities":[…,{"id":"medium","name":"Medium","current":true},…],
+#          "labels":[{"id":"1","name":"backend"},…],"statuses":[…],"members":[{"id":"1","name":"Ada Example"},…]}}
+```
+ ## Board moves and watching [Section titled “Board moves and watching”](#board-moves-and-watching) 
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/issues/WEB-3/move" -d '{"status_id": 23, "index": 0}'     # 200 the issue
+curl -X POST -H "Authorization: Bearer $TOKEN" "$TRACKER/issues/WEB-3/watch"     # 204
+curl -X DELETE -H "Authorization: Bearer $TOKEN" "$TRACKER/issues/WEB-3/watch"   # 204
+curl -X DELETE -H "Authorization: Bearer $TOKEN" "$TRACKER/comments/12"          # 204
+```
+ `move` puts the issue in the column `status_id`, a status of its project, at the place `index`, counted from 0; a larger index puts it last. A move to another column is logged and sends `issue.updated` like a status change; a move within the column sends nothing. Viewers cannot move issues. Watching twice, or stopping twice, changes nothing. A comment is deleted by its author or an admin. ## Projects, statuses and labels (admin) [Section titled “Projects, statuses and labels (admin)”](#projects-statuses-and-labels-admin) 
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/projects" -d '{"key": "DOCS", "name": "Documentation"}'
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/projects/DOCS/statuses" -d '{"name": "QA", "category": "in_progress"}'
+curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/projects/DOCS/statuses" -d '{"statuses": [{"id": 21, "name": "Backlog", "category": "todo", "position": 0}]}'
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/projects/DOCS/labels" -d '{"name": "Frontend", "color": "#16A34A"}'
+```
+ * A project key is 2 to 10 letters and digits starting with a letter, stored upper case, and unique in any case. A new project gets the four default statuses. `description`, `repository` and `workspace_id` are optional. * An archived project leaves `GET /projects` but still opens by its key; `restore` brings it back. * A new status goes after the last one. `PATCH .../statuses` changes the statuses it names by `id` and keeps the others; two statuses may swap names in one call. * A status cannot be deleted while issues use it, or when it is the last one (`422`). * A label name is at most 40 characters and stored lower case; `color` is `#rrggbb`. A name the project already has, in any case, gets `422`. * Roles are the same in every project of an organisation, so `GET /projects/{key}/members` lists every person with their role. ## People and your account [Section titled “People and your account”](#people-and-your-account) 
+```bash
+curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/me" -d '{"name": "Ada Example", "locale": "pl"}'
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/me/password" -d '{"current_password": "…", "password": "…", "password_confirmation": "…"}'   # 204
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/users" -d '{"name": "Grace Hopper", "email": "grace@example.com", "role": "member", "password": "…"}'
+curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$TRACKER/users/4" -d '{"role": "viewer"}'
+```
+ * A password has at least 10 characters and changes only with the current one; a person has 10 attempts a minute across all their tokens. * Creating a person and changing a role need an admin’s token with the `write` ability and no expiry date. An e-mail that already exists, in any case, gets `422`, and so does an admin who takes the admin role from themselves. * No answer carries a password or its hash. Your own tokens are described in [Personal access tokens](/tracker/tokens/#create-a-token). ## Background jobs (admin) [Section titled “Background jobs (admin)”](#background-jobs-admin) The Tracker delivers webhooks and computes the vectors of the duplicate hints in background jobs. An admin of the organisation can look at them and act on one job under `/api/admin/jobs`, beside API v1 rather than under it: 
+```bash
+curl -H "Authorization: Bearer $TOKEN" "http://localhost:8100/api/admin/jobs?state=failed&limit=20"
+curl -H "Authorization: Bearer $TOKEN" "http://localhost:8100/api/admin/jobs/stats"
+curl -X POST -H "Authorization: Bearer $TOKEN" "http://localhost:8100/api/admin/jobs/deliver-webhook/{id}/retry"
+```
+ | Method | Path | Purpose | | ------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | | GET | `/api/admin/jobs` | Jobs, newest first; filter by `queue`, `state`, `createdAfter`, `createdBefore` and `hasError`, page with `limit` and `cursor` | | GET | `/api/admin/jobs/stats` | Per queue: the depth, the oldest waiting job and the failure rate of the last hour | | GET | `/api/admin/jobs/{queue}/{id}` | One job | | POST | `/api/admin/jobs/{queue}/{id}/retry`, `cancel`, `resume` | Retry, cancel or resume one job (write) | * Only an admin of the organisation passes; anyone else, an installation’s bot and an agent get `403`. Only the organisation’s own jobs are listed or changed. * A job shows the key names of its payload, never their values, and its error message shortened to 200 characters. * Each action is written to the audit log. An action that does not fit the job’s state gets `409`; where no job queue runs, such as on the built-in development database, the actions get `503` and the reads still work. ## MCP tools [Section titled “MCP tools”](#mcp-tools) The same token opens tools for MCP clients at `/mcp` (Streamable HTTP). Each tool runs the query or command of its REST call with the same input and the same checks, counts against the same rate limit, and answers data that names people by id and name only. | Tool | Same as | | ------------------------------------------------------------------------------- | --------------------------------------------------------------------- | | `projects.list-projects`, `projects.show-project`, `projects.show-project-meta` | `GET /projects`, `/projects/{key}`, `/projects/{key}/meta` | | `projects.list-statuses`, `projects.list-labels` | `GET /projects/{key}/statuses`, `/projects/{key}/labels` | | `issues.list-issues`, `issues.show-issue`, `issues.history` | `GET /issues`, `/issues/{key}`, `/issues/{key}/history` | | `issues.search-issues`, `issues.list-transitions` | `GET /search`, `/issues/{key}/transitions` | | `comments.list-comments` | `GET /issues/{key}/comments` | | `issues.summarise-issue` (*in the next release*) | `GET /issues/{key}/summary` | | `issues.create-issue`, `issues.transition-issue`, `comments.add-comment` | `POST /issues`, `/issues/{key}/transitions`, `/issues/{key}/comments` | The three write tools ask you to confirm before they run; a client that cannot ask gets `403` and nothing is written. A read-only token is enough for the others. Without a token `/mcp` answers `401` with the address of its protected-resource metadata, `/.well-known/oauth-protected-resource/mcp`. 
+```json
+{
+  "mcpServers": {
+    "skribly-tracker": {
+      "type": "http",
+      "url": "http://localhost:8100/mcp",
+      "headers": { "Authorization": "Bearer ${SKRIBLY_TRACKER_TOKEN}" }
+    }
+  }
+}
+```
+ ## Skribly Agent mapping [Section titled “Skribly Agent mapping”](#skribly-agent-mapping) The API is shaped after Skribly Agent’s `TrackerClient`, so a client maps one method to one call. `@skribly/core` names its client methods after the same operations. | TrackerClient | Call | Notes | | --------------------- | -------------------------------------------------------------------- | ----------------------------- | | `whoami()` | `GET /me` | Returns `data.name` | | `mine()` | `GET /issues?assignee=me&status=open&sort=-updated&per_page=100` | | | `get(key)` | `GET /issues/{key}` | Comments included | | `comment(key, md)` | `POST /issues/{key}/comments {body}` | Markdown as is | | `statuses(key)` | `GET /issues/{key}/transitions` | Already `{id, name, current}` | | `setStatus(key, id)` | `POST /issues/{key}/transitions {status: id}` | | | `assign(key, to)` | `POST /issues/{key}/assign {assignee}` | `"me"`, `null` or an id | | `projects()` | `GET /projects` | `{id: key, key, name}` | | `createMeta(project)` | `GET /projects/{key}/meta` | Types, priorities, labels | | `create(input)` | `POST /issues {project, title, description, type, priority, labels}` | | | `logTime(key, entry)` | `POST /issues/{key}/time-entries {hours, comment, date, activity}` | | | `activities()` | `GET /time-activities` | | | `search(q, project)` | `GET /search?q=&project=` | | ## OpenAPI [Section titled “OpenAPI”](#openapi) The Tracker generates its OpenAPI 3.1 description from the routes it serves and the schemas of the shared contract in `@skribly/core`, and its checks fail when the file and the code differ. The [API reference](/tracker/api/) is built from that file, and contract tests drive every operation with the client of `@skribly/core`, so the contract, the client and these docs cannot drift apart silently. ## Read next [Section titled “Read next”](#read-next) * [The generated API reference](/tracker/api/) * [Personal access tokens](/tracker/tokens/) * [Webhooks and signing](/tracker/webhooks/)
+
+# Self-hosting with Docker
+
+> Run Skribly Tracker on your own machine or server with Docker Compose, or without Docker, and keep its data across restarts.
+
+The Tracker ships with a Docker Compose stack: PostgreSQL 18.6, the app, and a worker that delivers webhooks and runs background jobs (pg-boss). The app and the worker run from one Node 26 image. There is no nginx, MySQL, Vite or PHP in the stack. ## Start with Docker [Section titled “Start with Docker”](#start-with-docker) 1. Clone the repository. `<tracker-repository>` is its address, which comes with your access: 
+   ```bash
+   git clone <tracker-repository> skribly-tracker
+   cd skribly-tracker
+   ```
+ 2. Choose a database password. Compose has no default for it, and the database container refuses to start without one: 
+   ```bash
+   export POSTGRES_PASSWORD='a-password-of-your-choice'
+   ```
+ 3. Optionally choose the password of the demo logins before the first start. Without it they get the public demo password, so do not expose the install to the internet: 
+   ```bash
+   export TRACKER_ADMIN_PASSWORD='another-password-of-your-choice'
+   ```
+ 4. Build and start the database and the app, then the worker: 
+   ```bash
+   docker compose up -d --build --wait app
+   docker compose up -d worker
+   ```
+ 5. Open `http://localhost:8100` and sign in as `admin@demo.skribly.test`, or with another of the [demo logins](/tracker/#demo-data-and-logins). On the first start the app command creates the database roles, runs the migrations and seeds the demo data into an empty database: two organisations, one in English and one in Polish, with people in every role, issues in every status, comments and time entries. Every person is made up. Later restarts keep your data: seeding only runs while the database has no users, and never when `APP_ENV` is `production`. Caution The local stack is for trying the Tracker out. It signs people in with the demo accounts and is never meant to face the internet. ## Services [Section titled “Services”](#services) | Service | Address | Notes | | -------- | ----------------------- | ---------------------------------------------------------------------------------------------------- | | `app` | `http://localhost:8100` | Pages, REST API and MCP endpoint. Change the port with `TRACKER_PORT`. Published on `127.0.0.1` only | | `worker` | No port | Delivers webhooks: failed deliveries are retried, then given up | | `db` | `127.0.0.1:5432` | PostgreSQL 18.6. Change the port with `TRACKER_DB_PORT`. Data in the `db-data` volume | `curl http://127.0.0.1:8100/up` answers when the app is ready. Uploaded files live in the `app-storage` volume, so they survive rebuilds. ## Everyday commands [Section titled “Everyday commands”](#everyday-commands) 
+```bash
+docker compose logs -f app worker                                          # follow the app and the worker
+docker compose exec app node build/server/cli.js token admin@demo.skribly.test "Skribly Agent"
+docker compose stop                                                        # stop; data stays in the volumes
+docker compose up -d --build app worker                                    # after pulling a new version
+```
+ The app applies new migrations every time it starts, so upgrading is a pull and a rebuild. Danger `docker compose down -v` deletes the database volume and everything in it. Use `docker compose stop` to stop the stack. ## Without Docker [Section titled “Without Docker”](#without-docker) You need Node.js 26 and a PostgreSQL 18 server whose user can create roles and databases. 
+```bash
+npm ci
+npm run setup
+export APP_ENV=local DATABASE_URL=postgres://postgres:<password>@127.0.0.1:5432/skribly_tracker
+npm run tracker -- setup-database
+npm run db:reset
+npm run dev
+```
+ `setup-database` creates the database roles and their grants once. `db:reset` migrates the database and writes the demo data; it drops what is there, so use it on an empty database only. `npm run dev` serves the app on port 8100. For a production build run `npm run build && npm start`, and start the worker in a second terminal with `npm run worker`. ## Running it for a team [Section titled “Running it for a team”](#running-it-for-a-team) * Set `APP_ENV=production`, `APP_URL` to the public address, and `TRUSTED_PROXY_HOPS` to the number of reverse proxies in front of the app (`1` for one nginx). * Put the Tracker behind HTTPS. Tokens travel in the `Authorization` header. * Production refuses the Tracker’s own sign-in and the demo data: people sign in through Skribly ID, so `TRACKER_ID_ISSUER` and `TRACKER_ID_CLIENT_SECRET` are required. * Give the app, the worker and the migrations their own database logins (`DATABASE_URL`, `DATABASE_SYSTEM_URL`, `DATABASE_MIGRATION_URL`), each with its own long random password. * Keep the worker running, or webhooks are never delivered. * Back up the database volume and the storage volume. All settings are listed in [Configuration](/tracker/configuration/). ## Upgrading [Section titled “Upgrading”](#upgrading) 
+```bash
+git pull
+docker compose up -d --build app worker
+```
+ Release notes are on the [changelog](/changelog/) page. ## Read next [Section titled “Read next”](#read-next) * [Configuration](/tracker/configuration/) * [Personal access tokens](/tracker/tokens/) * [REST API guide](/tracker/rest-api/)
+
+# Personal access tokens
+
+> Create, scope, use and revoke the personal access tokens that authenticate scripts, Skribly Agent and agent-skills against the Skribly Tracker API.
+
+Every request to the REST API carries a personal access token as a bearer token. A token belongs to one person and acts with that person’s role. ## Create a token [Section titled “Create a token”](#create-a-token) In the browser: **Profile and API tokens → API tokens** (`/profile#tokens`), in the **Settings** section of the sidebar or the account menu at its bottom. 1. Enter a name that says where the token is used, for example “Skribly Agent” or “CI”. 2. Choose the abilities: * **Read and write**: abilities `read` and `write`. Needed by Skribly Agent and to post comments from agent-skills. * **Read only**: ability `read`. Enough to fetch issues. 3. Optionally set an expiry date. 4. Copy the token. **It is shown once.** From the command line, in the Tracker’s folder or in the app container: 
+```bash
+npm run tracker -- token you@example.com "Skribly Agent"
+npm run tracker -- token you@example.com ci --read-only
+docker compose exec app node build/server/cli.js token you@example.com "Skribly Agent"
+```
+ The person must already have an account. Add `--read-only` for a token that can never change data. A token looks like `1|` followed by a long random string. Over the API, a token can also create further tokens: `POST /me/tokens` with `name`, `access` (`read` or `write`) and `expires` (`30`, `90`, `365` or `never`). A token creates only a token with at most its own abilities and expiry: a token that expires in ten days cannot create one that lasts 30 days or never expires, and a read-only token creates none. Both get `403`. Tokens made on the profile page in a signed-in session have no such bound. `GET /me/tokens` lists your tokens by name, never with their value, and `DELETE /me/tokens/{id}` revokes one of them. ## What a token may do [Section titled “What a token may do”](#what-a-token-may-do) A token can never do more than its owner: | Owner’s role | With `read` | With `read` and `write` | | ------------ | ---------------------------------- | -------------------------------------------------------------------------------------- | | Viewer | Read everything the viewer can see | Same as read only | | Member | Read | Create and change issues, comment, assign, change status, log time, upload attachments | | Admin | Read | Everything a member can do, plus webhooks | Endpoints that change data need the `write` ability. Deleting an issue also needs the owner to be an admin or the issue’s reporter. A request that the token’s ability or the owner’s role does not allow gets `403`. ## Use a token [Section titled “Use a token”](#use-a-token) 
+```bash
+export TRACKER=http://localhost:8100/api/v1
+export TOKEN='1|…'
+curl -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" "$TRACKER/me"
+```
+ `GET /me` returns the owner and the token’s abilities: 
+```json
+{ "data": { "id": 1, "name": "Ada Example", "email": "ada@example.com", "role": "admin", "locale": "en", "abilities": ["read", "write"] } }
+```
+ | Client | Where the token goes | | --------------- | --------------------------------------------------------------------------------------------- | | Skribly Agent | **Settings → Task trackers → Add tracker → Skribly Tracker**, URL and a read-write token | | agent-skills | `SKRIBLY_TRACKER_URL` and `SKRIBLY_TRACKER_TOKEN` in `~/.config/agent-skills/credentials.env` | | `@skribly/core` | `createTrackerClient({ baseUrl, token })`; see [How apps connect](/core/connecting/) | | Your scripts | The `Authorization: Bearer` header | ## Keep tokens safe [Section titled “Keep tokens safe”](#keep-tokens-safe) * Never commit a token, paste it in a chat or put it in `.tasks/`. * Give each tool its own token, so you can revoke one without breaking the others. * Use read-only tokens wherever nothing needs to change. * Use an expiry date for tokens on shared machines and in CI. * Revoke a token on the profile page as soon as you suspect it leaked. Requests without a token, or with a revoked or expired one, get `401`. More than 240 requests a minute per user get `429`. ## Planned [Section titled “Planned”](#planned) Short-lived tokens for apps and agents, limited to chosen projects and actions and shown as a visible bot, are planned for the whole ecosystem. See [Ecosystem architecture](/overview/architecture/#planned-building-blocks). ## Read next [Section titled “Read next”](#read-next) * [REST API guide](/tracker/rest-api/) * [Webhooks and signing](/tracker/webhooks/) * [Configuration](/tracker/configuration/)
+
+# Webhooks and signing
+
+> Receive Skribly Tracker events as signed JSON webhooks - the events, the payload, the headers, retries, and how to verify the HMAC-SHA256 signature.
+
+A webhook sends a signed JSON `POST` to your URL when something happens to an issue. Admins add webhooks in **Administration → Webhooks** (`/settings`) or through the API. ## Events [Section titled “Events”](#events) | Event | When | `data` | | ----------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | | `issue.created` | An issue is created | `{ issue }`, the full [issue object](/tracker/rest-api/#the-issue-object) | | `issue.updated` | Fields, the status or the assignee change, or the issue moves to another column of the board | `{ issue }` | | `issue.deleted` | An issue is deleted | `{ issue: { key, title }, actor }` | | `comment.created` | A comment is added | `{ issue, comment: { id, author, body } }` | A webhook can listen to some events and to one project, or to everything. ## Add a webhook [Section titled “Add a webhook”](#add-a-webhook) 1. Take an admin’s [personal access token](/tracker/tokens/) with the `write` ability and set the API’s base URL: 
+   ```bash
+   export TRACKER=http://localhost:8100/api/v1
+   export TOKEN='1|…'
+   ```
+ 2. Add the webhook with your receiver’s URL, the events and, if you want, one project: 
+   ```bash
+   curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" "$TRACKER/webhooks" \
+     -d '{"url": "https://example.com/hooks/skribly", "events": ["issue.updated", "comment.created"], "project": "WEB"}'
+   # 201 … "secret": "…"   (shown once)
+   ```
+ 3. Store the `secret` from the response where your receiver can read it. **It is shown once.** 4. In the receiver, [verify the signature](#verify-the-signature) over the raw body and answer `2xx` within 5 seconds; do the work afterwards. 5. Change an issue in the project, for example its priority, and check that the receiver got an `issue.updated` delivery. Nothing is delivered while the worker is stopped. To check the address and the secret first, send a [test delivery](#test-delivery-and-the-delivery-log). Without a `secret` in the request the Tracker makes one of 40 random letters and digits; your own must be 16 to 80 characters. The secret is returned only by this request. | Call | What it does | | ----------------------- | ---------------------------------------------------------------------------------------------------------------- | | `GET /webhooks` | Lists the webhooks with their events, project, `active`, `last_status` and `last_delivered_at`, never the secret | | `GET /webhooks/{id}` | Shows one webhook | | `PATCH /webhooks/{id}` | Changes the fields sent: `url`, `events`, `project`, `secret` and `active` (`false` pauses it) | | `DELETE /webhooks/{id}` | Removes a webhook | All of them need an admin’s token, and the changes also the `write` ability. ## The request [Section titled “The request”](#the-request) > **0.2.0 receivers:** Existing receivers that still verify `X-Skribly-Signature` continue to receive the legacy headers until train 0.6, but the request body is now always a CloudEvent (`application/cloudevents+json`) rather than the 0.2.0 `{ id, event, sent_at, data: { issue } }` payload. 
+```http
+POST /hooks/skribly
+Content-Type: application/cloudevents+json; charset=utf-8
+User-Agent: SkriblyTracker/0.1.0
+webhook-id: 0193b8a4-7c2e-4f6a-9d3b-2a1c5e8f7d60
+webhook-timestamp: 1765447200
+webhook-signature: v1,<base64 HMAC-SHA256 of "<webhook-id>.<webhook-timestamp>.<raw body>">
+X-Skribly-Event: issue.updated
+X-Skribly-Signature: sha256=<hex HMAC-SHA256 of the raw body>
+
+
+{"specversion":"1.0","id":"0193b8a4-7c2e-4f6a-9d3b-2a1c5e8f7d60","source":"/skribly/tracker","type":"issue.updated","time":"2026-12-11T10:00:00+01:00","subject":"DOCS-3","datacontenttype":"application/json","orgid":"…","actor":"12","actortype":"user","data":{"issueId":"3","issueKey":"DOCS-3","projectId":"1","statusId":"2","changes":["statusId"]}}
+```
+ | Header | Meaning | | ---------------------------------------- | ---------------------------------------------------------------------------- | | `webhook-id` | Event `id` (preserved across retries; use as your idempotency key) | | `webhook-timestamp` | Delivery attempt timestamp in whole Unix seconds (verified within 5 minutes) | | `webhook-signature` | Space-separated `v1,<base64>` Standard Webhooks v1 HMAC-SHA256 signatures | | `X-Skribly-Event`, `X-Skribly-Signature` | Legacy 0.2.0 headers kept until train 0.6 | Receivers should verify `webhook-id`, `webhook-timestamp`, and `webhook-signature` using Standard Webhooks v1 (`verifyStandardWebhook` / `verifyWebhookRequest` in `@skribly/core/webhooks`) and parse the CloudEvent body with `parseCatalogueEventJson` from `@skribly/core/events`. ## Delivery and retries [Section titled “Delivery and retries”](#delivery-and-retries) Deliveries are queued in the database and sent by the worker (pg-boss): | | | | ----------- | ----------------------------------------------------------------------------------------- | | Tries | 3 | | Backoff | 10 seconds, then 60 seconds | | Timeout | 5 seconds per try (`TRACKER_WEBHOOK_TIMEOUT`) | | Tried again | Only when no answer came: a timeout, a refused connection or a host that does not resolve | | Redirects | Never followed; a `3xx` is logged as the answer | Any HTTP answer ends the delivery, so a `4xx` or `5xx` is logged and not sent again. Answer quickly with `2xx` and do the work afterwards. If the worker is not running, nothing is delivered. ## Test delivery and the delivery log [Section titled “Test delivery and the delivery log”](#test-delivery-and-the-delivery-log) 
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" "$TRACKER/webhooks/3/test"
+# {"data":{"status_class":"2xx","error":null,"duration_ms":84}}
+curl -H "Authorization: Bearer $TOKEN" "$TRACKER/webhooks/3/deliveries"
+# {"data":[{"id":17,"event":"ping","status":200,"error":null,"duration_ms":84,"test":true,"created_at":"…"},…]}
+```
+ `POST /webhooks/{id}/test` sends a signed delivery of the event `ping`, with `{"webhook_id": …}` as its `data`, at once and outside the queue. It answers only the class of the status (`2xx` to `5xx`, or `null` when no answer came), the error and the duration. `ping` is never sent for a real change, and a webhook cannot subscribe to it. `GET /webhooks/{id}/deliveries` lists the last 50 tries, newest first, test deliveries included (`test: true`). `status` is `null` when no answer came, and `error` is one of: | `error` | Meaning | | ------------------- | ------------------------------------------------------------------------ | | `blocked_address` | The address points to an internal network (see below); never tried again | | `unresolved_host` | The host name did not resolve | | `timeout` | No answer within the timeout | | `connection_failed` | The connection failed | The log never holds the text of an answer, the text of a network error or the secret. ## Internal addresses are refused [Section titled “Internal addresses are refused”](#internal-addresses-are-refused) A webhook never reaches an internal network: * An address whose host is `localhost` or a loopback, private, link-local or unique-local address (`127.0.0.1`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, `[::1]`, `fc00::/7`, `fe80::/10`) is refused with `422` when it is saved. * Before every delivery the host is resolved again, and the delivery is refused with `blocked_address` when any of its addresses is internal. The connection goes only to an address that the same lookup has just checked, so a name cannot switch to an internal address in between. * IPv6 addresses that carry an internal IPv4 address (mapped, NAT64, 6to4) count as internal. For local development only, `TRACKER_WEBHOOK_ALLOW_PRIVATE=true` turns this rule off; the Tracker refuses to start with it when `APP_ENV` is `production`. See [Configuration](/tracker/configuration/). ## Verify the signature [Section titled “Verify the signature”](#verify-the-signature) The signature is `sha256=` followed by the lowercase hex HMAC-SHA256 of the **raw request body**, keyed with the webhook secret. Compute it over the bytes you received, never over a re-serialised object, and compare in constant time. ### Node.js, no dependencies [Section titled “Node.js, no dependencies”](#nodejs-no-dependencies) 
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+
+export function verify(rawBody, signatureHeader, secret) {
+  const expected = 'sha256=' + createHmac('sha256', secret).update(rawBody).digest('hex')
+  const given = String(signatureHeader ?? '')
+  return given.length === expected.length && timingSafeEqual(Buffer.from(given), Buffer.from(expected))
+}
+```
+ ### With `@skribly/core` [Section titled “With @skribly/core”](#with-skriblycore) 
+```ts
+import { parseWebhookBody, verifyWebhookRequest } from '@skribly/core/webhooks'
+
+
+if (verifyWebhookRequest(rawBody, request.headers, secret)) {
+  const delivery = parseWebhookBody(rawBody)
+  if (delivery.event === 'issue.updated') console.log(delivery.data.issue.key)
+}
+```
+ `verifyWebhookRequest` reads either header pair, and `parseWebhookBody` validates the payload against the shared [contract](/core/contracts/). ### PHP [Section titled “PHP”](#php) 
+```php
+$expected = 'sha256=' . hash_hmac('sha256', file_get_contents('php://input'), $secret);
+$valid = hash_equals($expected, $_SERVER['HTTP_X_SKRIBLY_SIGNATURE'] ?? '');
+```
+ ### Python [Section titled “Python”](#python) 
+```python
+import hashlib, hmac
+
+
+def verify(raw_body: bytes, signature: str, secret: str) -> bool:
+    expected = "sha256=" + hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature or "")
+```
+ ## Standard Webhooks v1 and CloudEvents [Section titled “Standard Webhooks v1 and CloudEvents”](#standard-webhooks-v1-and-cloudevents) Every delivery is signed with Standard Webhooks v1 (`webhook-id`, `webhook-timestamp`, `webhook-signature`) and carries a CloudEvents v1.0 JSON envelope. Legacy `X-Skribly-Signature` headers remain alongside them until train 0.6. See [Events](/core/events/) and [API and webhook limits](/tracker/limits/). ## Read next [Section titled “Read next”](#read-next) * [API and webhook limits](/tracker/limits/) * [REST API guide](/tracker/rest-api/) * [Events](/core/events/) * [Personal access tokens](/tracker/tokens/)
