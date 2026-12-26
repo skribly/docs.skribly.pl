@@ -1,0 +1,83 @@
+.sk-flow:where(.astro-qie7emh6) {
+  margin-block: 1.5rem;
+}
+
+.sk-flow:where(.astro-qie7emh6) svg:where(.astro-qie7emh6) {
+  block-size: auto;
+  inline-size: 100%;
+  font-family: var(--sk-font-sans, system-ui, sans-serif);
+  display: block;
+}
+
+.sk-flow__narrow:where(.astro-qie7emh6) {
+  max-inline-size: 28rem;
+  display: none !important;
+}
+
+@media (width <= 48rem) {
+  .sk-flow__wide:where(.astro-qie7emh6) {
+    display: none !important;
+  }
+
+  .sk-flow__narrow:where(.astro-qie7emh6) {
+    display: block !important;
+  }
+}
+
+.sk-flow:where(.astro-qie7emh6) .sk-flow__box {
+  fill: var(--sk-surface);
+  stroke: var(--sk-border-strong);
+  stroke-width: 1.25px;
+}
+
+.sk-flow:where(.astro-qie7emh6) .sk-flow__box--branch {
+  fill: var(--sk-danger-soft);
+  stroke: var(--sk-danger);
+  stroke-dasharray: 5 4;
+}
+
+.sk-flow:where(.astro-qie7emh6) .sk-flow__title {
+  fill: var(--sk-fg);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sk-flow:where(.astro-qie7emh6) .sk-flow__text {
+  fill: var(--sk-muted);
+  font-size: 13px;
+}
+
+.sk-flow:where(.astro-qie7emh6) .sk-flow__arrow {
+  stroke: var(--sk-accent);
+  stroke-width: 2px;
+}
+
+.sk-flow:where(.astro-qie7emh6) .sk-flow__arrow--branch {
+  stroke: var(--sk-danger);
+  stroke-dasharray: 5 4;
+}
+
+.sk-flow:where(.astro-qie7emh6) .sk-flow__head {
+  fill: var(--sk-accent);
+}
+
+.sk-flow:where(.astro-qie7emh6) figcaption:where(.astro-qie7emh6) {
+  color: var(--sk-muted);
+  margin-block-start: .5rem;
+  font-size: .875rem;
+}
+
+@media (forced-colors: active) {
+  .sk-flow:where(.astro-qie7emh6) .sk-flow__box, .sk-flow:where(.astro-qie7emh6) .sk-flow__box--branch {
+    fill: canvas;
+    stroke: canvastext;
+  }
+
+  .sk-flow:where(.astro-qie7emh6) .sk-flow__title, .sk-flow:where(.astro-qie7emh6) .sk-flow__text, .sk-flow:where(.astro-qie7emh6) .sk-flow__head {
+    fill: canvastext;
+  }
+
+  .sk-flow:where(.astro-qie7emh6) .sk-flow__arrow {
+    stroke: canvastext;
+  }
+}
