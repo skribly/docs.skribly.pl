@@ -1,0 +1,13 @@
+{
+  "id": "docs",
+  "name": "Skribly Docs",
+  "version": "0.1.0",
+  "description": "Public documentation of the Skribly ecosystem at docs.skribly.pl.",
+  "baseUrl": "https://docs.skribly.pl",
+  "links": [
+    {
+      "rel": "mcp-index",
+      "href": "https://docs.skribly.pl/mcp/index.json"
+    }
+  ]
+}
